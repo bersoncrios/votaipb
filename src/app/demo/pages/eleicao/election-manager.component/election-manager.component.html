@@ -168,6 +168,15 @@
               </button>
             </ng-container>
 
+            <div *ngIf="escrutinio.status === 'aberto'" class="quorum-badge mb-2" [class.quorum-atingido]="escrutinio.votos.length >= getMinimoVotosNecessarios(eleicao.membrosElegiveis.length)">
+              <span *ngIf="escrutinio.votos.length >= getMinimoVotosNecessarios(eleicao.membrosElegiveis.length)">
+                ✅ Quórum Atingido ({{ escrutinio.votos.length }}/{{ getMinimoVotosNecessarios(eleicao.membrosElegiveis.length) }} votos)
+              </span>
+              <span *ngIf="escrutinio.votos.length < getMinimoVotosNecessarios(eleicao.membrosElegiveis.length)">
+                ⚠️ Aguardando Quórum 50%+1 ({{ escrutinio.votos.length }}/{{ getMinimoVotosNecessarios(eleicao.membrosElegiveis.length) }} votos)
+              </span>
+            </div>
+
             <button *ngIf="escrutinio.status === 'aberto'"
                     (click)="onFecharEscrutinio(eleicao, cargo, escrutinio)">
               Fechar Votação e Apurar
