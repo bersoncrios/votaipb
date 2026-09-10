@@ -199,10 +199,32 @@ export class EleicaoManageComponent implements OnInit {
     }
   }
 
+  getMinimoVotosNecessarios(totalElegiveis: number): number {
+    if (totalElegiveis <= 0) return 0;
+    return Math.floor(totalElegiveis / 2) + 1;
+  }
+
   /**
    * Lógica para fechar um escrutínio (com regras de negócio)
    */
   async onFecharEscrutinio(eleicao: Eleicao, cargo: Cargo, escrutinio: Escrutinio) {
+    const totalElegiveis = eleicao.membrosElegiveis?.length || 0;
+    const votosComputados = escrutinio.votos?.length || 0;
+    const minimoNecessario = this.getMinimoVotosNecessarios(totalElegiveis);
+
+    if (votosComputados < minimoNecessario) {
+      Swal.fire({
+        title: 'Quórum Insuficiente',
+        html: `Para fechar o escrutínio, é necessário atingir o quórum de <b>50% + 1 voto</b>.<br><br>` +
+              `• Votos computados: <b>${votosComputados}</b> / <b>${totalElegiveis}</b><br>` +
+              `• Mínimo necessário: <b>${minimoNecessario} votos</b><br>` +
+              `• Faltam: <b>${minimoNecessario - votosComputados} voto(s)</b> para atingir a maioria.`,
+        icon: 'warning',
+        confirmButtonText: 'Entendido'
+      });
+      return;
+    }
+
     const novosCargos = cloneDeep(eleicao.cargos);
     const cargoAtual = novosCargos.find(c => c.id === cargo.id)!;
     const escrutinioAtual = cargoAtual.escrutinios.find(e => e.numero === escrutinio.numero)!;

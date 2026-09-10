@@ -404,6 +404,23 @@
     .action-footer {
       margin-top: 2.25rem !important;
       padding-top: 0.5rem;
+
+      .quorum-badge {
+        display: inline-block;
+        padding: 0.6rem 1.2rem;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        background: rgba(245, 158, 11, 0.12);
+        color: #b45309;
+        border: 1px solid rgba(245, 158, 11, 0.3);
+
+        &.quorum-atingido {
+          background: rgba(16, 185, 129, 0.12);
+          color: #047857;
+          border-color: rgba(16, 185, 129, 0.3);
+        }
+      }
     }
 
     .btn-stop-voting-pill {

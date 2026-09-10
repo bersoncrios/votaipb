@@ -102,7 +102,29 @@ export class ManagePastoralElectionComponent implements OnInit {
         }
     }
 
+    getMinimoVotosNecessarios(totalElegiveis: number): number {
+        if (totalElegiveis <= 0) return 0;
+        return Math.floor(totalElegiveis / 2) + 1;
+    }
+
     async onEncerrarVotacao(eleicao: EleicaoPastoral, cargo: CargoPastoral) {
+        const totalElegiveis = eleicao.membrosElegiveis?.length || 0;
+        const votosComputados = cargo.votos?.length || 0;
+        const minimoNecessario = this.getMinimoVotosNecessarios(totalElegiveis);
+
+        if (votosComputados < minimoNecessario) {
+            Swal.fire({
+                title: 'Quórum Insuficiente',
+                html: `Para encerrar a votação, é necessário atingir o quórum de <b>50% + 1 voto</b>.<br><br>` +
+                      `• Votos computados: <b>${votosComputados}</b> / <b>${totalElegiveis}</b><br>` +
+                      `• Mínimo necessário: <b>${minimoNecessario} votos</b><br>` +
+                      `• Faltam: <b>${minimoNecessario - votosComputados} voto(s)</b> para atingir a maioria.`,
+                icon: 'warning',
+                confirmButtonText: 'Entendido'
+            });
+            return;
+        }
+
         const { value: confirmou } = await Swal.fire({
             title: 'Confirmar Encerramento',
             text: 'Deseja encerrar a votação e apurar os votos?',

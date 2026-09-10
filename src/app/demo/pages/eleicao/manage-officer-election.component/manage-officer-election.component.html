@@ -116,6 +116,15 @@
                 </div>
 
                 <div class="action-footer mt-3">
+                    <div class="quorum-badge mb-3" [class.quorum-atingido]="cargo.votos.length >= getMinimoVotosNecessarios(eleicao.membrosElegiveis.length)">
+                        <span *ngIf="cargo.votos.length >= getMinimoVotosNecessarios(eleicao.membrosElegiveis.length)">
+                            ✅ Quórum Atingido ({{ cargo.votos.length }}/{{ getMinimoVotosNecessarios(eleicao.membrosElegiveis.length) }} votos)
+                        </span>
+                        <span *ngIf="cargo.votos.length < getMinimoVotosNecessarios(eleicao.membrosElegiveis.length)">
+                            ⚠️ Aguardando Quórum 50%+1 ({{ cargo.votos.length }}/{{ getMinimoVotosNecessarios(eleicao.membrosElegiveis.length) }} votos)
+                        </span>
+                    </div>
+
                     <button mat-flat-button color="warn" class="btn-stop-voting-pill" (click)="onEncerrarVotacao(eleicao, cargo)">
                         <mat-icon>stop_circle</mat-icon>
                         Fechar Votação e Apurar Resultados
