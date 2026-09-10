@@ -172,6 +172,18 @@
 
         &.item-votaram .contagem-value { color: #16a34a; }
         &.item-faltam .contagem-value { color: #d97706; }
+
+        &.clickable {
+          cursor: pointer;
+          transition: all 0.25s ease;
+
+          &:hover {
+            background: rgba(254, 243, 199, 0.7);
+            border-color: rgba(245, 158, 11, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.15);
+          }
+        }
       }
     }
   }

@@ -15,6 +15,9 @@ import Swal from 'sweetalert2';
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
 
+import { VotantesModalComponent } from '../votantes-modal.component/votantes-modal.component';
+import { Membro } from '../../../../models/Membro';
+
 type ApuracaoResultado = {
   votosPorCandidato: Map<string, number>;
   totalBrancos: number;
@@ -30,7 +33,7 @@ type ApuracaoOrdenadaItem = {
 @Component({
   selector: 'app-eleicao-manage',
   standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [CommonModule, RouterModule, VotantesModalComponent],
   templateUrl: './election-manager.component.html',
   styleUrls: ['./election-manager.component.scss']
 })
@@ -45,6 +48,23 @@ export class EleicaoManageComponent implements OnInit {
   public apuracaoOrdenadaCache = new Map<string, ApuracaoOrdenadaItem[]>();
 
   public resultadosExpandidos = new Set<string>();
+
+  // Modal Votantes
+  public modalVotantesVisivel: boolean = false;
+  public modalMembrosElegiveis: Membro[] = [];
+  public modalVotosRegistrados: string[] = [];
+  public modalTituloCargoOuEscrutinio: string = '';
+
+  abrirModalVotantes(eleicao: Eleicao, cargo: Cargo, escrutinio: Escrutinio): void {
+    this.modalMembrosElegiveis = eleicao.membrosElegiveis || [];
+    this.modalVotosRegistrados = (escrutinio.votos || []).map(v => v.eleitorId);
+    this.modalTituloCargoOuEscrutinio = `${cargo.titulo} (${escrutinio.numero}º Escrutínio)`;
+    this.modalVotantesVisivel = true;
+  }
+
+  fecharModalVotantes(): void {
+    this.modalVotantesVisivel = false;
+  }
 
   ngOnInit(): void {
     this.eleicao$ = this.route.paramMap.pipe(

@@ -103,8 +103,8 @@
                         <span class="contagem-label">Já Votaram</span>
                         <strong class="contagem-value">{{ cargo.votos.length }}</strong>
                     </div>
-                    <div class="contagem-card item-faltam">
-                        <span class="contagem-label">Faltam Votar</span>
+                    <div class="contagem-card item-faltam clickable" (click)="abrirModalVotantes(eleicao, cargo)" title="Clique para ver quem falta votar">
+                        <span class="contagem-label">Faltam Votar 👁️</span>
                         <strong class="contagem-value">{{ eleicao.membrosElegiveis.length - cargo.votos.length }}</strong>
                     </div>
                     <div class="contagem-card item-total">
@@ -173,3 +173,12 @@
         <p>Carregando dados da eleição pastoral...</p>
     </div>
 </ng-template>
+
+<app-votantes-modal
+  [visible]="modalVotantesVisivel"
+  [membrosElegiveis]="modalMembrosElegiveis"
+  [votosRegistrados]="modalVotosRegistrados"
+  [tituloCargoOuEscrutinio]="modalTituloCargoOuEscrutinio"
+  (close)="fecharModalVotantes()">
+</app-votantes-modal>
+

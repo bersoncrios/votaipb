@@ -10,6 +10,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import Swal from 'sweetalert2';
+import { VotantesModalComponent } from '../votantes-modal.component/votantes-modal.component';
+import { Membro } from '../../../../models/Membro';
 
 @Component({
     selector: 'app-manage-pastoral-election',
@@ -19,7 +21,8 @@ import Swal from 'sweetalert2';
         RouterModule,
         MatButtonModule,
         MatIconModule,
-        MatProgressSpinnerModule
+        MatProgressSpinnerModule,
+        VotantesModalComponent
     ],
     templateUrl: './manage-pastoral-election.component.html',
     styleUrls: ['./manage-pastoral-election.component.scss']
@@ -32,6 +35,23 @@ export class ManagePastoralElectionComponent implements OnInit {
     eleicaoId: string | null = null;
     eleicao$: Observable<EleicaoPastoral | null> = of(null);
     private resultadosExpandidosSet = new Set<string>();
+
+    // Modal Votantes
+    modalVotantesVisivel: boolean = false;
+    modalMembrosElegiveis: Membro[] = [];
+    modalVotosRegistrados: string[] = [];
+    modalTituloCargoOuEscrutinio: string = '';
+
+    abrirModalVotantes(eleicao: EleicaoPastoral, cargo: CargoPastoral): void {
+        this.modalMembrosElegiveis = eleicao.membrosElegiveis || [];
+        this.modalVotosRegistrados = (cargo.votos || []).map(v => v.eleitorId);
+        this.modalTituloCargoOuEscrutinio = cargo.titulo;
+        this.modalVotantesVisivel = true;
+    }
+
+    fecharModalVotantes(): void {
+        this.modalVotantesVisivel = false;
+    }
 
     ngOnInit() {
         this.eleicao$ = this.route.paramMap.pipe(

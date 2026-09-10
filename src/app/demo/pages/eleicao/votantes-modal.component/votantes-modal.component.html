@@ -1,0 +1,145 @@
+<div class="modal-backdrop" *ngIf="visible" (click)="onClose()">
+  <div class="modal-card" (click)="$event.stopPropagation()">
+    
+    <!-- Modal Header -->
+    <div class="modal-header">
+      <div class="header-info">
+        <span class="modal-badge">👥 Controle de Presença / Votação</span>
+        <h2>Listagem de Votantes</h2>
+        <p class="modal-subtitle" *ngIf="tituloCargoOuEscrutinio">
+          Cargo / Escrutínio: <strong>{{ tituloCargoOuEscrutinio }}</strong>
+        </p>
+      </div>
+      <button type="button" class="btn-close-modal" (click)="onClose()" title="Fechar">
+        ✕
+      </button>
+    </div>
+
+    <!-- Stats summary & Progress bar -->
+    <div class="modal-summary">
+      <div class="summary-grid">
+        <div class="summary-card item-total">
+          <span class="card-label">Total Elegíveis</span>
+          <strong class="card-val">{{ totalElegiveis }}</strong>
+        </div>
+        <div class="summary-card item-votaram">
+          <span class="card-label">Já Votaram</span>
+          <strong class="card-val">{{ totalVotaram }}</strong>
+        </div>
+        <div class="summary-card item-pendentes">
+          <span class="card-label">Faltam Votar</span>
+          <strong class="card-val">{{ totalPendentes }}</strong>
+        </div>
+      </div>
+
+      <div class="progress-bar-container">
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" [style.width.%]="percentualConcluido"></div>
+        </div>
+        <span class="progress-text">{{ percentualConcluido }}% computados</span>
+      </div>
+    </div>
+
+    <!-- Tabs Header -->
+    <div class="modal-tabs">
+      <button 
+        type="button" 
+        class="tab-btn" 
+        [class.active]="activeTab === 'pendentes'"
+        (click)="activeTab = 'pendentes'">
+        <span>⏳ Faltam Votar</span>
+        <span class="tab-badge warning">{{ totalPendentes }}</span>
+      </button>
+      <button 
+        type="button" 
+        class="tab-btn" 
+        [class.active]="activeTab === 'votaram'"
+        (click)="activeTab = 'votaram'">
+        <span>✅ Já Votaram</span>
+        <span class="tab-badge success">{{ totalVotaram }}</span>
+      </button>
+    </div>
+
+    <!-- Control & Search Bar -->
+    <div class="modal-controls">
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input 
+          type="text" 
+          [(ngModel)]="searchTerm" 
+          placeholder="Buscar por Nome ou ID do votante..." 
+          class="search-input">
+        <button 
+          *ngIf="searchTerm" 
+          type="button" 
+          class="btn-clear-search" 
+          (click)="searchTerm = ''" 
+          title="Limpar busca">
+          ✕
+        </button>
+      </div>
+
+      <button type="button" class="btn-copy-list" (click)="copiarLista()">
+        <span>📋 Copiar Lista ({{ activeTab === 'pendentes' ? 'Pendentes' : 'Votaram' }})</span>
+      </button>
+    </div>
+
+    <!-- Content / Table List -->
+    <div class="modal-list-body">
+      <table class="voters-table" *ngIf="listaFiltrada.length > 0; else emptyState">
+        <thead>
+          <tr>
+            <th class="col-num">#</th>
+            <th class="col-id">ID do Votante</th>
+            <th class="col-nome">Nome Completo</th>
+            <th class="col-status">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let membro of listaFiltrada; let i = index">
+            <td class="col-num">{{ i + 1 }}</td>
+            <td class="col-id">
+              <code class="voter-id-code">{{ membro.id }}</code>
+            </td>
+            <td class="col-nome">
+              <span class="voter-name-text">{{ membro.nome }}</span>
+            </td>
+            <td class="col-status">
+              <span class="status-pill" [class.pending]="activeTab === 'pendentes'" [class.voted]="activeTab === 'votaram'">
+                <span class="dot"></span>
+                {{ activeTab === 'pendentes' ? 'Pendente' : 'Votou' }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ng-template #emptyState>
+        <div class="empty-state-box">
+          <span class="empty-icon">🎉</span>
+          <h4 *ngIf="activeTab === 'pendentes' && totalPendentes === 0">
+            Todos os votantes elegíveis já votaram!
+          </h4>
+          <h4 *ngIf="activeTab === 'pendentes' && totalPendentes > 0">
+            Nenhum votante pendente encontrado para "{{ searchTerm }}".
+          </h4>
+          <h4 *ngIf="activeTab === 'votaram' && totalVotaram === 0">
+            Nenhum voto computado ainda.
+          </h4>
+          <h4 *ngIf="activeTab === 'votaram' && totalVotaram > 0">
+            Nenhum votante encontrado para "{{ searchTerm }}".
+          </h4>
+          <p class="text-muted">Tente ajustar a busca ou alterar a aba acima.</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- Modal Footer -->
+    <div class="modal-footer">
+      <button type="button" class="btn-modal-secondary" (click)="onClose()">
+        Fechar
+      </button>
+    </div>
+
+  </div>
+</div>

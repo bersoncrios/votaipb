@@ -11,6 +11,8 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import Swal from 'sweetalert2';
+import { VotantesModalComponent } from '../votantes-modal.component/votantes-modal.component';
+import { Membro } from '../../../../models/Membro';
 
 @Component({
     selector: 'app-manage-officer-election',
@@ -20,7 +22,8 @@ import Swal from 'sweetalert2';
         RouterModule,
         MatButtonModule,
         MatIconModule,
-        MatProgressSpinnerModule
+        MatProgressSpinnerModule,
+        VotantesModalComponent
     ],
     templateUrl: './manage-officer-election.component.html',
     styleUrls: ['./manage-officer-election.component.scss']
@@ -36,6 +39,23 @@ export class ManageOfficerElectionComponent implements OnInit {
 
     // Controle de sanfona de resultados
     private resultadosExpandidosSet = new Set<string>();
+
+    // Modal Votantes
+    modalVotantesVisivel: boolean = false;
+    modalMembrosElegiveis: Membro[] = [];
+    modalVotosRegistrados: string[] = [];
+    modalTituloCargoOuEscrutinio: string = '';
+
+    abrirModalVotantes(eleicao: EleicaoOficial, cargo: CargoOficial): void {
+        this.modalMembrosElegiveis = eleicao.membrosElegiveis || [];
+        this.modalVotosRegistrados = (cargo.votos || []).map(v => v.eleitorId);
+        this.modalTituloCargoOuEscrutinio = cargo.titulo;
+        this.modalVotantesVisivel = true;
+    }
+
+    fecharModalVotantes(): void {
+        this.modalVotantesVisivel = false;
+    }
 
     ngOnInit() {
         this.eleicao$ = this.route.paramMap.pipe(

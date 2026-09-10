@@ -142,9 +142,9 @@
               <strong>{{ escrutinio.votos.length }}</strong>
               <span>Votaram</span>
             </div>
-            <div class="contagem-item faltam">
+            <div class="contagem-item faltam clickable" (click)="abrirModalVotantes(eleicao, cargo, escrutinio)" title="Clique para ver quem falta votar">
               <strong>{{ eleicao.membrosElegiveis.length - escrutinio.votos.length }}</strong>
-              <span>Faltam</span>
+              <span>Faltam Votar 👁️</span>
             </div>
             <div class="contagem-item total">
               <strong>{{ eleicao.membrosElegiveis.length }}</strong>
@@ -245,3 +245,12 @@
     </div>
   </div>
 </ng-template>
+
+<app-votantes-modal
+  [visible]="modalVotantesVisivel"
+  [membrosElegiveis]="modalMembrosElegiveis"
+  [votosRegistrados]="modalVotosRegistrados"
+  [tituloCargoOuEscrutinio]="modalTituloCargoOuEscrutinio"
+  (close)="fecharModalVotantes()">
+</app-votantes-modal>
+
