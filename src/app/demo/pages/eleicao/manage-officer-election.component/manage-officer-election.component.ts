@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ViewChild, ElementRef, AfterViewInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 
@@ -16,6 +16,7 @@ import { Membro } from '../../../../models/Membro';
 
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import QRCode from 'qrcode';
 
 @Component({
     selector: 'app-manage-officer-election',
@@ -33,6 +34,7 @@ import autoTable from 'jspdf-autotable';
 })
 export class ManageOfficerElectionComponent implements OnInit {
 
+    @ViewChild('qrCanvas') qrCanvasRef!: ElementRef<HTMLCanvasElement>;
 
     private route = inject(ActivatedRoute);
     private eleicaoService = inject(EleicaoOficialService);
@@ -48,6 +50,11 @@ export class ManageOfficerElectionComponent implements OnInit {
     modalMembrosElegiveis: Membro[] = [];
     modalVotosRegistrados: string[] = [];
     modalTituloCargoOuEscrutinio: string = '';
+
+    // Modal QR Code
+    modalQrCodeVisivel: boolean = false;
+    qrCodeLink: string = '';
+    qrCodeTituloEleicao: string = '';
 
     abrirModalVotantes(eleicao: EleicaoOficial, cargo: CargoOficial): void {
         this.modalMembrosElegiveis = eleicao.membrosElegiveis || [];
@@ -161,6 +168,54 @@ export class ManageOfficerElectionComponent implements OnInit {
         } catch (err) {
             Swal.fire('Erro', 'Não foi possível copiar o link.', 'error');
         }
+    }
+
+    abrirModalQrCode(eleicao: EleicaoOficial): void {
+        const origin = window.location.origin;
+        this.qrCodeLink = `${origin}/votar-oficial/${eleicao.id}`;
+        this.qrCodeTituloEleicao = eleicao.titulo;
+        this.modalQrCodeVisivel = true;
+        // Aguarda o DOM renderizar o canvas antes de gerar o QR
+        setTimeout(() => this.gerarQrCode(), 100);
+    }
+
+    fecharModalQrCode(): void {
+        this.modalQrCodeVisivel = false;
+    }
+
+    async copiarQrLink(): Promise<void> {
+        try {
+            await navigator.clipboard.writeText(this.qrCodeLink);
+            Swal.fire('Link Copiado!', this.qrCodeLink, 'success');
+        } catch (err) {
+            Swal.fire('Erro', 'Não foi possível copiar o link.', 'error');
+        }
+    }
+
+    private async gerarQrCode(): Promise<void> {
+        if (!this.qrCanvasRef?.nativeElement) return;
+        try {
+            await QRCode.toCanvas(this.qrCanvasRef.nativeElement, this.qrCodeLink, {
+                width: 280,
+                margin: 2,
+                color: {
+                    dark: '#0f172a',
+                    light: '#ffffff'
+                }
+            });
+        } catch (err) {
+            console.error('Erro ao gerar QR Code:', err);
+        }
+    }
+
+    baixarQrCode(): void {
+        const canvas = this.qrCanvasRef?.nativeElement;
+        if (!canvas) return;
+        const link = document.createElement('a');
+        const safeTitle = this.qrCodeTituloEleicao.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+        link.download = `qrcode_${safeTitle}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
     }
 
     getVotosBrancos(cargo: CargoOficial): number {

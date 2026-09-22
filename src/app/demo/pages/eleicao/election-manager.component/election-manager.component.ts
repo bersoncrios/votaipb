@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, ViewChild, ElementRef } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { EleicaoAdminService } from '../../../../services/eleicao-admin.service';
 import { Eleicao } from '../../../../models/Eleicao';
@@ -14,6 +14,7 @@ import Swal from 'sweetalert2';
 
 import jsPDF from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import QRCode from 'qrcode';
 
 import { VotantesModalComponent } from '../votantes-modal.component/votantes-modal.component';
 import { Membro } from '../../../../models/Membro';
@@ -39,6 +40,7 @@ type ApuracaoOrdenadaItem = {
 })
 export class EleicaoManageComponent implements OnInit {
 
+  @ViewChild('qrCanvas') qrCanvasRef!: ElementRef<HTMLCanvasElement>;
 
   private route = inject(ActivatedRoute);
   private eleicaoAdminService = inject(EleicaoAdminService);
@@ -55,6 +57,11 @@ export class EleicaoManageComponent implements OnInit {
   public modalVotosRegistrados: string[] = [];
   public modalTituloCargoOuEscrutinio: string = '';
 
+  // Modal QR Code
+  public modalQrCodeVisivel: boolean = false;
+  public qrCodeLink: string = '';
+  public qrCodeTituloEleicao: string = '';
+
   abrirModalVotantes(eleicao: Eleicao, cargo: Cargo, escrutinio: Escrutinio): void {
     this.modalMembrosElegiveis = eleicao.membrosElegiveis || [];
     this.modalVotosRegistrados = (escrutinio.votos || []).map(v => v.eleitorId);
@@ -64,6 +71,53 @@ export class EleicaoManageComponent implements OnInit {
 
   fecharModalVotantes(): void {
     this.modalVotantesVisivel = false;
+  }
+
+  abrirModalQrCode(eleicao: Eleicao): void {
+    const origin = window.location.origin;
+    this.qrCodeLink = `${origin}/votar/${eleicao.id}`;
+    this.qrCodeTituloEleicao = eleicao.titulo;
+    this.modalQrCodeVisivel = true;
+    setTimeout(() => this.gerarQrCode(), 100);
+  }
+
+  fecharModalQrCode(): void {
+    this.modalQrCodeVisivel = false;
+  }
+
+  async copiarQrLink(): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(this.qrCodeLink);
+      Swal.fire('Link Copiado!', this.qrCodeLink, 'success');
+    } catch (err) {
+      Swal.fire('Erro', 'Não foi possível copiar o link.', 'error');
+    }
+  }
+
+  private async gerarQrCode(): Promise<void> {
+    if (!this.qrCanvasRef?.nativeElement) return;
+    try {
+      await QRCode.toCanvas(this.qrCanvasRef.nativeElement, this.qrCodeLink, {
+        width: 280,
+        margin: 2,
+        color: {
+          dark: '#0f172a',
+          light: '#ffffff'
+        }
+      });
+    } catch (err) {
+      console.error('Erro ao gerar QR Code:', err);
+    }
+  }
+
+  baixarQrCode(): void {
+    const canvas = this.qrCanvasRef?.nativeElement;
+    if (!canvas) return;
+    const link = document.createElement('a');
+    const safeTitle = this.qrCodeTituloEleicao.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+    link.download = `qrcode_${safeTitle}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
   }
 
   ngOnInit(): void {

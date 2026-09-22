@@ -21,6 +21,9 @@
       <button (click)="onCopiarLink(eleicao.id)" class="btn-hero btn-hero-primary">
         <span>🔗 Copiar Link de Votação</span>
       </button>
+      <button (click)="abrirModalQrCode(eleicao)" class="btn-hero btn-hero-qr">
+        <span>📱 QR Code</span>
+      </button>
 
       <button (click)="onGerarPdfGeral(eleicao)" class="btn-hero btn-hero-secondary">
         <span>🖨️ Relatório Geral (PDF)</span>
@@ -262,4 +265,39 @@
   [tituloCargoOuEscrutinio]="modalTituloCargoOuEscrutinio"
   (close)="fecharModalVotantes()">
 </app-votantes-modal>
+
+<!-- Modal QR Code -->
+<div class="qr-modal-backdrop" *ngIf="modalQrCodeVisivel" (click)="fecharModalQrCode()">
+  <div class="qr-modal-box" (click)="$event.stopPropagation()">
+    <div class="qr-modal-header">
+      <div class="qr-modal-title-group">
+        <span class="qr-modal-icon">📱</span>
+        <div>
+          <h3>QR Code de Votação</h3>
+          <p class="qr-modal-subtitle">Escaneie para acessar a urna eletrônica</p>
+        </div>
+      </div>
+      <button class="qr-close-btn" (click)="fecharModalQrCode()">✕</button>
+    </div>
+
+    <div class="qr-canvas-wrapper">
+      <canvas #qrCanvas></canvas>
+    </div>
+
+    <div class="qr-eleicao-nome">{{ qrCodeTituloEleicao }}</div>
+
+    <div class="qr-link-box">
+      <span class="qr-link-text">{{ qrCodeLink }}</span>
+    </div>
+
+    <div class="qr-modal-actions">
+      <button class="qr-btn-download" (click)="baixarQrCode()">
+        <span>⬇️ Baixar QR Code (PNG)</span>
+      </button>
+      <button class="qr-btn-copy" (click)="copiarQrLink()">
+        <span>🔗 Copiar Link</span>
+      </button>
+    </div>
+  </div>
+</div>
 
