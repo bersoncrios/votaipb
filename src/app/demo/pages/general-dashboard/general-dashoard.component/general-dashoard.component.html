@@ -197,7 +197,7 @@
         <div class="stat-content">
           <span class="stat-label">Total Registrado</span>
           <p class="stat-number">{{ displayStats.total | number }}</p>
-          <p class="stat-description">Eleições processadas na plataforma.</p>
+          <p class="stat-description">Diretoria, Oficiais e Pastorais na plataforma.</p>
         </div>
         <div class="stat-icon-bg">
           <fa-icon [icon]="faArchive"></fa-icon>
@@ -235,6 +235,30 @@
         <div class="stat-icon-bg">
           <fa-icon [icon]="faCalendarAlt"></fa-icon>
         </div>
+      </div>
+    </div>
+
+    <!-- Indicador transparente de categorias integradas -->
+    <div *ngIf="stats?.detalhes" class="stats-categories-bar">
+      <div class="category-chip">
+        <span class="chip-badge diretoria">
+          <fa-icon [icon]="faUsers"></fa-icon> Diretoria
+        </span>
+        <span class="chip-count">{{ stats?.detalhes?.diretoria?.total || 0 }}</span>
+      </div>
+
+      <div class="category-chip">
+        <span class="chip-badge oficiais">
+          <fa-icon [icon]="faGavel"></fa-icon> Oficiais (Presbíteros e Diáconos)
+        </span>
+        <span class="chip-count">{{ stats?.detalhes?.oficiais?.total || 0 }}</span>
+      </div>
+
+      <div class="category-chip">
+        <span class="chip-badge pastorais">
+          <fa-icon [icon]="faUserTie"></fa-icon> Pastorais
+        </span>
+        <span class="chip-count">{{ stats?.detalhes?.pastores?.total || 0 }}</span>
       </div>
     </div>
   </section>

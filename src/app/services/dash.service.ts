@@ -15,12 +15,25 @@ import {
 } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
 
+export interface TipoEleicaoStats {
+  total: number;
+  agendada: number;
+  emAndamento: number;
+  finalizada: number;
+  desconhecido: number;
+}
+
 export interface EleicaoStats {
   total: number;
   agendada: number;
   emAndamento: number;
   finalizada: number;
   desconhecido: number;
+  detalhes?: {
+    diretoria: TipoEleicaoStats;
+    oficiais: TipoEleicaoStats;
+    pastores: TipoEleicaoStats;
+  };
 }
 
 export interface ContactMessage {
@@ -40,6 +53,8 @@ export class DashboardService {
   private db = inject(Firestore);
 
   private eleicoesColRef = collection(this.db, 'eleicoes');
+  private oficiaisColRef = collection(this.db, 'eleicoes-oficiais');
+  private pastoraisColRef = collection(this.db, 'eleicoes-pastorais');
   private mensagensColRef = collection(this.db, 'mensagens_contato');
 
   async saveMessage(msg: ContactMessage): Promise<void> {
@@ -65,53 +80,59 @@ export class DashboardService {
     await deleteDoc(docRef);
   }
 
-  async getEstatisticasEleicoes(): Promise<EleicaoStats> {
-
-    const queries = {
-      total: this.eleicoesColRef,
-
-      agendada: query(
-        this.eleicoesColRef,
-        where('status', '==', 'agendada')
-      ),
-      emAndamento: query(
-        this.eleicoesColRef,
-        where('status', '==', 'em_andamento')
-      ),
-      finalizada: query(
-        this.eleicoesColRef,
-        where('status', '==', 'finalizada')
-      ),
-    };
-
+  private async getStatsForCollection(colRef: any, nome: string): Promise<TipoEleicaoStats> {
     try {
-      const [
-        totalSnap,
-        agendadaSnap,
-        emAndamentoSnap,
-        finalizadaSnap
-      ] = await Promise.all([
-        getCountFromServer(queries.total),
-        getCountFromServer(queries.agendada),
-        getCountFromServer(queries.emAndamento),
-        getCountFromServer(queries.finalizada),
+      const [totalSnap, agendadaSnap, emAndamentoSnap, finalizadaSnap] = await Promise.all([
+        getCountFromServer(colRef),
+        getCountFromServer(query(colRef, where('status', 'in', ['agendada', 'aguardando']))),
+        getCountFromServer(query(colRef, where('status', '==', 'em_andamento'))),
+        getCountFromServer(query(colRef, where('status', '==', 'finalizada')))
       ]);
 
       const total = totalSnap.data().count;
       const agendada = agendadaSnap.data().count;
       const emAndamento = emAndamentoSnap.data().count;
       const finalizada = finalizadaSnap.data().count;
+      const desconhecido = Math.max(0, total - (agendada + emAndamento + finalizada));
 
-      const somaConhecida = agendada + emAndamento + finalizada;
-      const desconhecido = total - somaConhecida;
+      return { total, agendada, emAndamento, finalizada, desconhecido };
+    } catch (err) {
+      console.warn(`[DashboardService] Erro com operador 'in' para '${nome}', tentando query direta:`, err);
+      try {
+        const [totalSnap, agendadaSnap, emAndamentoSnap, finalizadaSnap] = await Promise.all([
+          getCountFromServer(colRef),
+          getCountFromServer(query(colRef, where('status', '==', 'agendada'))),
+          getCountFromServer(query(colRef, where('status', '==', 'em_andamento'))),
+          getCountFromServer(query(colRef, where('status', '==', 'finalizada')))
+        ]);
 
-      if (desconhecido > 0) {
-        console.warn(`[DashboardService] Diagnóstico:`);
-        console.warn(`- Total de documentos: ${total}`);
-        console.warn(`- Soma dos status conhecidos: ${somaConhecida}`);
-        console.warn(`- Documentos "Desconhecidos": ${desconhecido}`);
-        console.warn(`AÇÃO: Verifique os índices do Firestore para o campo 'status' ou procure por documentos com status nulo/diferente.`);
+        const total = totalSnap.data().count;
+        const agendada = agendadaSnap.data().count;
+        const emAndamento = emAndamentoSnap.data().count;
+        const finalizada = finalizadaSnap.data().count;
+        const desconhecido = Math.max(0, total - (agendada + emAndamento + finalizada));
+
+        return { total, agendada, emAndamento, finalizada, desconhecido };
+      } catch (fallbackErr) {
+        console.error(`[DashboardService] Erro crítico ao buscar estatísticas para '${nome}':`, fallbackErr);
+        return { total: 0, agendada: 0, emAndamento: 0, finalizada: 0, desconhecido: 0 };
       }
+    }
+  }
+
+  async getEstatisticasEleicoes(): Promise<EleicaoStats> {
+    try {
+      const [diretoria, oficiais, pastores] = await Promise.all([
+        this.getStatsForCollection(this.eleicoesColRef, 'Diretoria (eleicoes)'),
+        this.getStatsForCollection(this.oficiaisColRef, 'Oficiais (eleicoes-oficiais)'),
+        this.getStatsForCollection(this.pastoraisColRef, 'Pastorais (eleicoes-pastorais)')
+      ]);
+
+      const total = diretoria.total + oficiais.total + pastores.total;
+      const agendada = diretoria.agendada + oficiais.agendada + pastores.agendada;
+      const emAndamento = diretoria.emAndamento + oficiais.emAndamento + pastores.emAndamento;
+      const finalizada = diretoria.finalizada + oficiais.finalizada + pastores.finalizada;
+      const desconhecido = diretoria.desconhecido + oficiais.desconhecido + pastores.desconhecido;
 
       return {
         total,
@@ -119,10 +140,14 @@ export class DashboardService {
         emAndamento,
         finalizada,
         desconhecido,
+        detalhes: {
+          diretoria,
+          oficiais,
+          pastores
+        }
       };
-
     } catch (error) {
-      console.error('Erro ao buscar estatísticas:', error);
+      console.error('Erro ao buscar estatísticas agregadas de eleições:', error);
       return { total: 0, agendada: 0, emAndamento: 0, finalizada: 0, desconhecido: 0 };
     }
   }
