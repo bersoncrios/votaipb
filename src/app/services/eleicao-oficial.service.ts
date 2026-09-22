@@ -9,7 +9,8 @@ import {
     docData,
     query,
     where,
-    collectionData
+    collectionData,
+    deleteDoc
 } from '@angular/fire/firestore';
 import { EleicaoOficial } from '../models/EleicaoOficial';
 import { CargoOficial } from '../models/CargoOficial';
@@ -111,6 +112,16 @@ export class EleicaoOficialService {
         const colRef = collection(this.db, 'eleicoes-oficiais');
         const q = query(colRef, where('adminUid', '==', adminUid));
         return collectionData(q, { idField: 'id' }) as Observable<EleicaoOficial[]>;
+    }
+
+    getAllEleicoesOficiais(): Observable<EleicaoOficial[]> {
+        const colRef = collection(this.db, 'eleicoes-oficiais');
+        return collectionData(colRef, { idField: 'id' }) as Observable<EleicaoOficial[]>;
+    }
+
+    async deleteEleicaoOficial(id: string): Promise<void> {
+        const docRef = doc(this.db, 'eleicoes-oficiais', id);
+        await deleteDoc(docRef);
     }
 
     async abrirVotacao(eleicaoId: string, cargoId: string): Promise<void> {

@@ -9,7 +9,8 @@ import {
   where,
   collectionData,
   query,
-  runTransaction
+  runTransaction,
+  deleteDoc
 } from '@angular/fire/firestore';
 import { Cargo, CargoStatus } from '../models/Cargo';
 import { Escrutinio } from '../models/Escritineo';
@@ -171,6 +172,17 @@ export class EleicaoAdminService {
     return (collectionData(q, { idField: 'id' }) as Observable<Eleicao[]>).pipe(
       map(eleicoes => eleicoes.map(this.normalizarEleicao))
     );
+  }
+
+  getAllEleicoes(): Observable<Eleicao[]> {
+    return (collectionData(this.eleicoesCollection, { idField: 'id' }) as Observable<Eleicao[]>).pipe(
+      map(eleicoes => eleicoes.map(this.normalizarEleicao))
+    );
+  }
+
+  async deleteEleicao(id: string): Promise<void> {
+    const eleicaoRef = doc(this.db, 'eleicoes', id);
+    await deleteDoc(eleicaoRef);
   }
 
   async removerCandidatosEleitosDeOutrosCargos(

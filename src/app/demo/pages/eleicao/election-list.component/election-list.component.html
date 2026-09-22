@@ -20,6 +20,36 @@
 
   <hr class="header-divider" />
 
+  @if (isAdmin()) {
+    <div class="admin-view-banner">
+      <div class="admin-banner-top">
+        <div class="admin-badge-tag">
+          <mat-icon class="icon-18">admin_panel_settings</mat-icon>
+          <span>Painel Global do Administrador</span>
+        </div>
+        <div class="filtro-visao-group">
+          <button
+            type="button"
+            class="btn-filtro"
+            [class.active]="filtroVisao() === 'todas'"
+            (click)="filtroVisao.set('todas')">
+            <mat-icon class="icon-16">public</mat-icon> Todas do Sistema ({{ allEleicoes().length }})
+          </button>
+          <button
+            type="button"
+            class="btn-filtro"
+            [class.active]="filtroVisao() === 'minhas'"
+            (click)="filtroVisao.set('minhas')">
+            <mat-icon class="icon-16">person</mat-icon> Criadas por Mim
+          </button>
+        </div>
+      </div>
+      <p class="admin-desc">
+        Como usuário administrador, você tem visibilidade total sobre todas as eleições criadas no sistema e possui permissão exclusiva para excluir qualquer eleição.
+      </p>
+    </div>
+  }
+
   @if (isLoading()) {
   <div class="loading-message">
     <mat-progress-spinner mode="indeterminate" diameter="50"></mat-progress-spinner>
@@ -29,13 +59,13 @@
   <div class="error-message">
     <p>{{ error() }}</p>
   </div>
-  } @else if (allEleicoes().length === 0) {
+  } @else if (filteredEleicoes().length === 0) {
   <div class="empty-state">
     <div class="empty-icon-circle">
       <mat-icon>how_to_vote</mat-icon>
     </div>
     <h3>Nenhuma eleição encontrada</h3>
-    <p>Crie sua primeira eleição de diretoria, oficiais ou pastores para a assembleia da igreja.</p>
+    <p>{{ isAdmin() && filtroVisao() === 'minhas' ? 'Você ainda não cadastrou nenhuma eleição diretamente com a sua conta.' : 'Crie sua primeira eleição de diretoria, oficiais ou pastores para a assembleia da igreja.' }}</p>
     <a [routerLink]="['/eleicoes/registrar']" class="btn-criar-nova">
       ✦ Cadastrar Nova Eleição
     </a>
@@ -67,9 +97,25 @@
           {{ eleicao.membrosCount }}
           {{ eleicao.membrosCount === 1 ? 'membro total' : 'membros totais' }}
         </p>
+
+        @if (isAdmin()) {
+          <div class="admin-creator-info" [title]="'UID do Criador: ' + eleicao.adminUid">
+            <mat-icon class="icon-small">fingerprint</mat-icon>
+            <span class="text-truncate">Criador: {{ eleicao.adminUid === currentUid() ? 'Você' : eleicao.adminUid }}</span>
+          </div>
+        }
       </div>
 
-      <div class="card-footer d-flex gap-2 justify-content-end">
+      <div class="card-footer d-flex gap-2 justify-content-end align-items-center">
+        @if (isAdmin()) {
+          <button
+            type="button"
+            (click)="excluirEleicao(eleicao)"
+            class="btn-gerenciar btn-excluir"
+            title="Excluir Eleição (Admin)">
+            <mat-icon class="icon-18 me-1">delete_outline</mat-icon> Excluir
+          </button>
+        }
         <a *ngIf="eleicao.status === 'agendada'"
           [routerLink]="eleicao.editRoute"
           class="btn-gerenciar btn-editar-link" title="Editar Eleição">
@@ -88,7 +134,7 @@
 
   <mat-paginator
     class="eleicao-paginator"
-    [length]="allEleicoes().length"
+    [length]="filteredEleicoes().length"
     [pageSize]="pageSize()"
     [pageIndex]="pageIndex()"
     [pageSizeOptions]="[6, 12, 18, 24]"

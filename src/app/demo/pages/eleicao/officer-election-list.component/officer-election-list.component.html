@@ -55,7 +55,12 @@
                 </p>
             </div>
 
-            <div class="card-footer d-flex gap-2 justify-content-end">
+            <div class="card-footer d-flex gap-2 justify-content-end align-items-center">
+                @if (isAdmin()) {
+                    <button type="button" (click)="excluirEleicao(eleicao)" class="btn-gerenciar btn-excluir" title="Excluir Eleição (Admin)">
+                        <mat-icon class="icon-18 me-1">delete_outline</mat-icon> Excluir
+                    </button>
+                }
                 <a *ngIf="eleicao.status === 'agendada'"
                     [routerLink]="['/eleicoes/oficiais/editar', eleicao.id]"
                     class="btn-gerenciar btn-editar-link" title="Editar Eleição">

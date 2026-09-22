@@ -36,7 +36,8 @@ export class AuthService {
   public nome: string | undefined;
   public photoURL: string | undefined;
   public role: string | undefined;
-
+  public roleSubject = new BehaviorSubject<string | undefined>(undefined);
+  public role$ = this.roleSubject.asObservable();
 
   private currentUserSubject = new BehaviorSubject<User | null>(null);
 
@@ -49,6 +50,7 @@ export class AuthService {
         this.nome = undefined;
         this.photoURL = undefined;
         this.role = undefined;
+        this.roleSubject.next(undefined);
       }
     });
   }
@@ -210,8 +212,36 @@ export class AuthService {
       this.nome = userDoc.name;
       this.photoURL = userDoc.photoURL;
       this.role = userDoc.role;
+      this.roleSubject.next(this.role);
       return this.nome;
     }
     return null;
+  }
+
+  async getUserRole(): Promise<string> {
+    if (this.role !== undefined) {
+      return this.role;
+    }
+    const uid = this.getCurrentUserUid();
+    if (uid) {
+      await this.findData(uid);
+      return this.role || '';
+    }
+    return new Promise<string>((resolve) => {
+      const unsubscribe = onAuthStateChanged(this.auth, async (user) => {
+        unsubscribe();
+        if (user) {
+          await this.findData(user.uid);
+          resolve(this.role || '');
+        } else {
+          resolve('');
+        }
+      });
+    });
+  }
+
+  async isUserAdmin(): Promise<boolean> {
+    const role = await this.getUserRole();
+    return role === 'admin';
   }
 }

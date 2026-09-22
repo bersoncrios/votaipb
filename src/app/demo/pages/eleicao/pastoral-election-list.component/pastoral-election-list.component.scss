@@ -163,6 +163,18 @@
       }
     }
 
+    .btn-excluir {
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+      color: white !important;
+      box-shadow: 0 4px 14px rgba(239, 68, 68, 0.25) !important;
+
+      &:hover {
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 18px rgba(220, 38, 38, 0.4) !important;
+        background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+      }
+    }
+
     .btn-gerenciar {
       background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
       color: white;

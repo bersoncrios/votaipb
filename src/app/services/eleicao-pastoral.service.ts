@@ -8,7 +8,8 @@ import {
     where,
     collectionData,
     query,
-    runTransaction
+    runTransaction,
+    deleteDoc
 } from '@angular/fire/firestore';
 import { Observable } from 'rxjs';
 import { nanoid } from 'nanoid';
@@ -120,6 +121,15 @@ export class EleicaoPastoralService {
     getEleicoesPastoraisDoAdmin(adminUid: string): Observable<EleicaoPastoral[]> {
         const q = query(this.pastoralCollection, where('adminUid', '==', adminUid));
         return collectionData(q, { idField: 'id' }) as Observable<EleicaoPastoral[]>;
+    }
+
+    getAllEleicoesPastorais(): Observable<EleicaoPastoral[]> {
+        return collectionData(this.pastoralCollection, { idField: 'id' }) as Observable<EleicaoPastoral[]>;
+    }
+
+    async deleteEleicaoPastoral(id: string): Promise<void> {
+        const docRef = doc(this.db, 'eleicoes-pastorais', id);
+        await deleteDoc(docRef);
     }
 
     async abrirVotacao(eleicaoId: string, cargoId: string): Promise<void> {
