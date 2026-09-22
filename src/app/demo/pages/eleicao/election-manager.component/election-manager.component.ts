@@ -680,7 +680,7 @@ export class EleicaoManageComponent implements OnInit {
    * Gera um PDF com o relatório geral de TODOS os cargos.
    */
   async onGerarPdfGeral(eleicao: Eleicao) {
-    // ... (Sem alterações nesta função) ...
+    // Garante que todas as apurações dos escrutínios fechados estejam no cache
     for (const cargo of eleicao.cargos) {
       for (const esc of cargo.escrutinios) {
         if (esc.status === 'fechado') {
@@ -693,66 +693,108 @@ export class EleicaoManageComponent implements OnInit {
     }
 
     const doc = new jsPDF();
-    const MARGEM_ESQUERDA = 14;
-    let cursorY = 20;
+    const PAGE_WIDTH = doc.internal.pageSize.width;
     const PAGE_HEIGHT = doc.internal.pageSize.height;
-    const BOTTOM_MARGIN = 30;
+    const MARGEM = 14;
+    let cursorY = 20;
 
-    doc.setFontSize(18);
-    doc.text('Relatório Geral da Eleição', MARGEM_ESQUERDA, cursorY);
-    cursorY += 10;
+    const primaryColor = [0, 74, 152] as [number, number, number];
+    const secondaryColor = [100, 100, 100] as [number, number, number];
+    const successColor = [40, 167, 69] as [number, number, number];
+
+    // --- CABEÇALHO (Primeira Página) ---
+    doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+    doc.rect(0, 0, PAGE_WIDTH, 40, 'F');
+    
+    doc.setTextColor(255, 255, 255);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(22);
+    doc.text('Relatório Oficial de Eleição', MARGEM, 20);
+    
+    doc.setFontSize(12);
+    doc.setFont('helvetica', 'normal');
+    doc.text('Sistema VotaIPB - Plataforma de Votação', MARGEM, 28);
+    
+    doc.setTextColor(0, 0, 0);
+    cursorY = 55;
+    
+    // Caixa de informações da Eleição
+    doc.setDrawColor(220, 220, 220);
+    doc.setFillColor(249, 249, 249);
+    doc.roundedRect(MARGEM, cursorY, PAGE_WIDTH - (MARGEM * 2), 25, 3, 3, 'FD');
+    
     doc.setFontSize(14);
-    doc.text('Eleição Realizada via votaipb.com.br', MARGEM_ESQUERDA, cursorY);
-    cursorY += 12;
-    doc.setFontSize(14);
-    doc.text(`Eleição: ${eleicao.titulo}`, MARGEM_ESQUERDA, cursorY);
-    cursorY += 7;
-    doc.text(`Status da Eleição: ${eleicao.status}`, MARGEM_ESQUERDA, cursorY);
-    cursorY += 15;
+    doc.setFont('helvetica', 'bold');
+    doc.text(`Eleição: ${eleicao.titulo}`, MARGEM + 5, cursorY + 10);
+    
+    doc.setFontSize(11);
+    doc.setFont('helvetica', 'normal');
+    doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+    doc.text(`Status: ${this.formatStatus(eleicao.status)}`, MARGEM + 5, cursorY + 18);
+    doc.setTextColor(0, 0, 0);
+    
+    cursorY += 35;
+    // --- FIM CABEÇALHO ---
 
     for (const cargo of eleicao.cargos) {
-
-      if (cursorY > PAGE_HEIGHT - BOTTOM_MARGIN - 40) {
-        this.adicionarRodape(doc, MARGEM_ESQUERDA);
+      if (cursorY > PAGE_HEIGHT - 60) {
         doc.addPage();
         cursorY = 20;
       }
 
+      // Cabeçalho do Cargo
+      cursorY += 10;
+      doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+      doc.rect(MARGEM, cursorY, 4, 12, 'F');
+      
       doc.setFontSize(16);
-      doc.text(`Cargo: ${cargo.titulo}`, MARGEM_ESQUERDA, cursorY);
+      doc.setFont('helvetica', 'bold');
+      doc.text(cargo.titulo, MARGEM + 6, cursorY + 10);
+      cursorY += 18;
+
+      doc.setFontSize(11);
+      doc.setFont('helvetica', 'normal');
+      doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+      doc.text(`Status do Cargo: ${this.formatStatus(cargo.status)}`, MARGEM, cursorY);
       cursorY += 8;
 
-      doc.setFontSize(12);
-      doc.text(`Status do Cargo: ${cargo.status}`, MARGEM_ESQUERDA, cursorY);
-      cursorY += 7;
-
-      const vencedorNome = cargo.vencedor?.nome || 'Nenhum vencedor definido';
-      doc.setFont('helvetica', 'bold');
-      doc.text(`Vencedor: ${vencedorNome}`, MARGEM_ESQUERDA, cursorY);
-      doc.setFont('helvetica', 'normal');
-      cursorY += 10;
-
-      const escrutiniosFechados = cargo.escrutinios.filter(e => e.status === 'fechado');
-
-      if (escrutiniosFechados.length === 0) {
-        doc.setFontSize(10);
+      // Vencedor
+      if (cargo.vencedor) {
+        doc.setFillColor(successColor[0], successColor[1], successColor[2]);
+        doc.roundedRect(MARGEM, cursorY, 130, 10, 2, 2, 'F');
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.text(`★ Vencedor(a): ${cargo.vencedor.nome}`, MARGEM + 4, cursorY + 7);
+        doc.setTextColor(0, 0, 0);
+        cursorY += 15;
+      } else {
         doc.setFont('helvetica', 'italic');
-        doc.text('Nenhum escrutínio finalizado para este cargo.', MARGEM_ESQUERDA, cursorY);
+        doc.text('Nenhum vencedor definido para este cargo.', MARGEM, cursorY);
         doc.setFont('helvetica', 'normal');
         cursorY += 10;
       }
 
-      for (const esc of escrutiniosFechados) {
+      const escrutiniosFechados = cargo.escrutinios.filter(e => e.status === 'fechado');
 
-        if (cursorY > PAGE_HEIGHT - BOTTOM_MARGIN - 60) {
-          this.adicionarRodape(doc, MARGEM_ESQUERDA);
+      if (escrutiniosFechados.length === 0) {
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'italic');
+        doc.setTextColor(150, 150, 150);
+        doc.text('Nenhum escrutínio finalizado para este cargo.', MARGEM, cursorY);
+        doc.setTextColor(0, 0, 0);
+        cursorY += 15;
+      }
+
+      for (const esc of escrutiniosFechados) {
+        if (cursorY > PAGE_HEIGHT - 50) {
           doc.addPage();
           cursorY = 20;
         }
 
-        doc.setFontSize(14);
-        doc.text(`Resultados do ${esc.numero}º Escrutínio`, MARGEM_ESQUERDA, cursorY);
-        cursorY += 8;
+        doc.setFontSize(13);
+        doc.setFont('helvetica', 'bold');
+        doc.text(`Resultados do ${esc.numero}º Escrutínio`, MARGEM, cursorY);
+        cursorY += 6;
 
         const cacheKey = `${cargo.id}-${esc.numero}`;
         const resultados = this.apuracaoOrdenadaCache.get(cacheKey);
@@ -760,47 +802,77 @@ export class EleicaoManageComponent implements OnInit {
 
         if (!resultados || !extras) {
           doc.setFontSize(10);
-          doc.text('Não foi possível carregar os dados desta apuração.', MARGEM_ESQUERDA, cursorY);
+          doc.text('Dados de apuração indisponíveis.', MARGEM, cursorY);
           cursorY += 10;
           continue;
         }
 
-        const tableHead = [['Pos.', 'Candidato', 'Votos']];
-        const tableBody = resultados.map((item, index) => [
-          `${index + 1}º`,
-          item.nome,
-          item.votos.toString()
-        ]);
-
-        tableBody.push(['-', 'Votos em Branco', extras.totalBrancos.toString()]);
-        tableBody.push(['-', 'Votos Nulos', extras.totalNulos.toString()]);
-
+        const tableHead = [['Pos.', 'Candidato', 'Votos', '% Válidos']];
         const totalVotos = esc.votos.length;
-        tableBody.push(['-', 'Total de Votos Registrados', totalVotos.toString()]);
+        const totalValidos = resultados.reduce((acc, curr) => acc + curr.votos, 0);
+
+        const tableBody = resultados.map((item, index) => {
+           const pct = totalValidos > 0 ? ((item.votos / totalValidos) * 100).toFixed(1) + '%' : '0%';
+           return [
+             `${index + 1}º`,
+             item.nome,
+             item.votos.toString(),
+             pct
+           ];
+        });
+
+        tableBody.push(['', '', '', '']); // empty separator
+        
+        const brancosPct = totalVotos > 0 ? ((extras.totalBrancos / totalVotos) * 100).toFixed(1) + '%' : '0%';
+        tableBody.push(['-', 'Votos em Branco', extras.totalBrancos.toString(), brancosPct]);
+        
+        const nulosPct = totalVotos > 0 ? ((extras.totalNulos / totalVotos) * 100).toFixed(1) + '%' : '0%';
+        tableBody.push(['-', 'Votos Nulos', extras.totalNulos.toString(), nulosPct]);
+
+        tableBody.push(['', 'Total de Votos Registrados', totalVotos.toString(), '']);
 
         autoTable(doc, {
           head: tableHead,
           body: tableBody,
           startY: cursorY,
-          theme: 'striped',
-          headStyles: { fillColor: [0, 74, 152] },
-          didDrawPage: (data) => {
-            this.adicionarRodape(doc, MARGEM_ESQUERDA);
+          theme: 'grid',
+          headStyles: { 
+            fillColor: primaryColor,
+            textColor: 255, 
+            fontStyle: 'bold' 
+          },
+          bodyStyles: { textColor: 50 },
+          alternateRowStyles: { fillColor: [245, 248, 250] },
+          columnStyles: {
+            0: { cellWidth: 20, halign: 'center' },
+            2: { cellWidth: 30, halign: 'center' },
+            3: { cellWidth: 30, halign: 'center' },
+          },
+          willDrawCell: (data) => {
+            if (data.row.index >= resultados.length) {
+              doc.setFont('helvetica', 'bold');
+              if (data.row.index === resultados.length) {
+                 doc.setFillColor(255, 255, 255); // separador
+              } else {
+                 doc.setFillColor(240, 240, 240); // sumario bg
+              }
+            }
           }
         });
 
         cursorY = (doc as any).lastAutoTable.finalY + 15;
       }
-
-      cursorY += 5;
-      if (cursorY < PAGE_HEIGHT - BOTTOM_MARGIN) {
-        doc.setDrawColor(180, 180, 180);
-        doc.line(MARGEM_ESQUERDA, cursorY, 200, cursorY);
+      
+      // Separador entre cargos
+      if (cursorY < PAGE_HEIGHT - 30) {
+        doc.setDrawColor(200, 200, 200);
+        doc.setLineWidth(0.5);
+        doc.line(MARGEM, cursorY, PAGE_WIDTH - MARGEM, cursorY);
+        cursorY += 10;
       }
-      cursorY += 10;
     }
 
-    this.adicionarRodape(doc, MARGEM_ESQUERDA);
+    this.adicionarRodapeGeral(doc, MARGEM, PAGE_WIDTH, PAGE_HEIGHT);
 
     const safeFileName = eleicao.titulo.replace(/[^a-z0-9]/gi, '_').toLowerCase();
     doc.save(`relatorio_geral_${safeFileName}.pdf`);
@@ -808,18 +880,27 @@ export class EleicaoManageComponent implements OnInit {
 
 
   /**
-   * [NOVO HELPER] Adiciona rodapé com data e paginação
+   * Adiciona rodapé com data e paginação em todas as páginas do documento
    */
-  private adicionarRodape(doc: jsPDF, margemEsquerda: number): void {
+  private adicionarRodapeGeral(doc: jsPDF, margemEsquerda: number, pageWidth: number, pageHeight: number): void {
     const pageCount = (doc as any).internal.getNumberOfPages();
-    doc.setFontSize(8);
-    doc.setTextColor(100); // cinza
-    // const pageNum = doc.internal.getCurrentPageInfo.name;
-    doc.text(
-      `Gerado em: ${new Date().toLocaleString('pt-BR')}`,
-      margemEsquerda,
-      doc.internal.pageSize.height - 10
-    );
-    doc.setTextColor(0);
+    for (let i = 1; i <= pageCount; i++) {
+      doc.setPage(i);
+      doc.setFontSize(9);
+      doc.setTextColor(120);
+      
+      // Linha separadora do rodapé
+      doc.setDrawColor(220, 220, 220);
+      doc.setLineWidth(0.5);
+      doc.line(margemEsquerda, pageHeight - 15, pageWidth - margemEsquerda, pageHeight - 15);
+      
+      const textLeft = `Documento gerado pelo sistema VotaIPB em ${new Date().toLocaleString('pt-BR')}`;
+      const textRight = `Página ${i} de ${pageCount}`;
+      
+      doc.text(textLeft, margemEsquerda, pageHeight - 8);
+      
+      const textWidth = doc.getTextWidth(textRight);
+      doc.text(textRight, pageWidth - margemEsquerda - textWidth, pageHeight - 8);
+    }
   }
 }

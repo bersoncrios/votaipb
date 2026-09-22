@@ -13,6 +13,9 @@ import Swal from 'sweetalert2';
 import { VotantesModalComponent } from '../votantes-modal.component/votantes-modal.component';
 import { Membro } from '../../../../models/Membro';
 
+import jsPDF from 'jspdf';
+import autoTable from 'jspdf-autotable';
+
 @Component({
     selector: 'app-manage-pastoral-election',
     standalone: true,
@@ -206,5 +209,186 @@ export class ManagePastoralElectionComponent implements OnInit {
 
     isResultadosExpandidos(cargoId: string): boolean {
         return this.resultadosExpandidosSet.has(cargoId);
+    }
+
+    async onGerarPdfGeral(eleicao: EleicaoPastoral) {
+        const doc = new jsPDF();
+        const PAGE_WIDTH = doc.internal.pageSize.width;
+        const PAGE_HEIGHT = doc.internal.pageSize.height;
+        const MARGEM = 14;
+        let cursorY = 20;
+
+        // Cores temáticas para eleição pastoral (roxo/violeta)
+        const primaryColor = [91, 33, 182] as [number, number, number];
+        const secondaryColor = [100, 100, 100] as [number, number, number];
+
+        // --- CABEÇALHO (Primeira Página) ---
+        doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+        doc.rect(0, 0, PAGE_WIDTH, 40, 'F');
+
+        doc.setTextColor(255, 255, 255);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(22);
+        doc.text('Relatório Oficial de Eleição Pastoral', MARGEM, 20);
+
+        doc.setFontSize(12);
+        doc.setFont('helvetica', 'normal');
+        doc.text('Sistema VotaIPB - Plataforma de Votação', MARGEM, 28);
+
+        doc.setTextColor(0, 0, 0);
+        cursorY = 55;
+
+        // Caixa de informações da Eleição
+        doc.setDrawColor(220, 220, 220);
+        doc.setFillColor(249, 249, 249);
+        doc.roundedRect(MARGEM, cursorY, PAGE_WIDTH - (MARGEM * 2), 25, 3, 3, 'FD');
+
+        doc.setFontSize(14);
+        doc.setFont('helvetica', 'bold');
+        doc.text(`Eleição: ${eleicao.titulo}`, MARGEM + 5, cursorY + 10);
+
+        doc.setFontSize(11);
+        doc.setFont('helvetica', 'normal');
+        doc.setTextColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+        doc.text(`Status: ${this.formatStatus(eleicao.status)}`, MARGEM + 5, cursorY + 18);
+        doc.setTextColor(0, 0, 0);
+
+        cursorY += 35;
+        // --- FIM CABEÇALHO ---
+
+        for (const cargo of eleicao.cargos) {
+            if (cursorY > PAGE_HEIGHT - 60) {
+                doc.addPage();
+                cursorY = 20;
+            }
+
+            // Cabeçalho do Cargo
+            cursorY += 10;
+            doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
+            doc.rect(MARGEM, cursorY, 4, 12, 'F');
+
+            doc.setFontSize(16);
+            doc.setFont('helvetica', 'bold');
+            doc.text(cargo.titulo, MARGEM + 6, cursorY + 10);
+            cursorY += 18;
+
+            doc.setFontSize(11);
+            doc.setFont('helvetica', 'normal');
+            doc.setTextColor(secondaryColor[0], secondaryColor[1], secondaryColor[2]);
+            doc.text(`Status do Cargo: ${this.formatStatus(cargo.status)}`, MARGEM, cursorY);
+            cursorY += 8;
+
+            const resultados = this.getResultadosOrdenados(cargo);
+            const totalVotos = cargo.votos?.length || 0;
+
+            let tableBody: any[] = [];
+            let totalValidos = 0;
+
+            if (cargo.status === 'finalizado') {
+                totalValidos = resultados.reduce((acc, curr) => acc + curr.votos, 0);
+                tableBody = resultados.map((item, index) => {
+                    const pct = totalValidos > 0 ? ((item.votos / totalValidos) * 100).toFixed(1) + '%' : '0%';
+                    const eleito = this.isCandidatoEleito(cargo, item, index) ? 'SIM' : 'NÃO';
+                    return [
+                        `${index + 1}º`,
+                        item.nome,
+                        item.votos.toString(),
+                        pct,
+                        eleito
+                    ];
+                });
+
+                tableBody.push(['', '', '', '', '']); // separador
+
+                const brancos = this.getVotosBrancos(cargo);
+                const nulos = this.getVotosNulos(cargo);
+
+                const brancosPct = totalVotos > 0 ? ((brancos / totalVotos) * 100).toFixed(1) + '%' : '0%';
+                tableBody.push(['-', 'Votos em Branco', brancos.toString(), brancosPct, '-']);
+
+                const nulosPct = totalVotos > 0 ? ((nulos / totalVotos) * 100).toFixed(1) + '%' : '0%';
+                tableBody.push(['-', 'Votos Nulos', nulos.toString(), nulosPct, '-']);
+
+                tableBody.push(['', 'Total de Votos Registrados', totalVotos.toString(), '', '']);
+            }
+
+            if (cargo.status !== 'finalizado') {
+                doc.setFontSize(11);
+                doc.setFont('helvetica', 'italic');
+                doc.setTextColor(150, 150, 150);
+                doc.text('Eleição para este cargo pastoral ainda não foi finalizada.', MARGEM, cursorY);
+                doc.setTextColor(0, 0, 0);
+                cursorY += 15;
+            } else {
+                const tableHead = [['Pos.', 'Pastor / Candidato', 'Votos', '% Válidos', 'Eleito']];
+
+                autoTable(doc, {
+                    head: tableHead,
+                    body: tableBody,
+                    startY: cursorY,
+                    theme: 'grid',
+                    headStyles: {
+                        fillColor: primaryColor,
+                        textColor: 255,
+                        fontStyle: 'bold'
+                    },
+                    bodyStyles: { textColor: 50 },
+                    alternateRowStyles: { fillColor: [245, 243, 255] },
+                    columnStyles: {
+                        0: { cellWidth: 20, halign: 'center' },
+                        2: { cellWidth: 30, halign: 'center' },
+                        3: { cellWidth: 30, halign: 'center' },
+                        4: { cellWidth: 25, halign: 'center' }
+                    },
+                    willDrawCell: (data) => {
+                        if (data.row.index >= resultados.length) {
+                            doc.setFont('helvetica', 'bold');
+                            if (data.row.index === resultados.length) {
+                                doc.setFillColor(255, 255, 255);
+                            } else {
+                                doc.setFillColor(240, 235, 255);
+                            }
+                        } else if (data.column.index === 4) {
+                            if (data.cell.text[0] === 'SIM') {
+                                doc.setTextColor(16, 185, 129);
+                                doc.setFont('helvetica', 'bold');
+                            }
+                        }
+                    }
+                });
+
+                cursorY = (doc as any).lastAutoTable.finalY + 15;
+            }
+
+            // Separador entre cargos
+            if (cursorY < PAGE_HEIGHT - 30) {
+                doc.setDrawColor(200, 200, 200);
+                doc.setLineWidth(0.5);
+                doc.line(MARGEM, cursorY, PAGE_WIDTH - MARGEM, cursorY);
+                cursorY += 10;
+            }
+        }
+
+        this.adicionarRodapeGeral(doc, MARGEM, PAGE_WIDTH, PAGE_HEIGHT);
+
+        const safeFileName = eleicao.titulo.replace(/[^a-z0-9]/gi, '_').toLowerCase();
+        doc.save(`relatorio_pastores_${safeFileName}.pdf`);
+    }
+
+    private adicionarRodapeGeral(doc: jsPDF, margemEsquerda: number, pageWidth: number, pageHeight: number): void {
+        const pageCount = (doc as any).internal.getNumberOfPages();
+        for (let i = 1; i <= pageCount; i++) {
+            doc.setPage(i);
+            doc.setFontSize(9);
+            doc.setTextColor(120);
+            doc.setDrawColor(220, 220, 220);
+            doc.setLineWidth(0.5);
+            doc.line(margemEsquerda, pageHeight - 15, pageWidth - margemEsquerda, pageHeight - 15);
+            const textLeft = `Documento gerado pelo sistema VotaIPB em ${new Date().toLocaleString('pt-BR')}`;
+            const textRight = `Página ${i} de ${pageCount}`;
+            doc.text(textLeft, margemEsquerda, pageHeight - 8);
+            const textWidth = doc.getTextWidth(textRight);
+            doc.text(textRight, pageWidth - margemEsquerda - textWidth, pageHeight - 8);
+        }
     }
 }
