@@ -170,6 +170,17 @@ export class ManageOfficerElectionComponent implements OnInit {
         return cargo.votos.filter(v => v.candidatosIds && v.candidatosIds.includes('NULO')).length;
     }
 
+    getMinimoVotosParaSerEleito(cargo: CargoOficial): number {
+        const totalVotantes = cargo.votos?.length || 0;
+        return totalVotantes > 0 ? Math.floor(totalVotantes / 2) + 1 : 1;
+    }
+
+    isCandidatoEleito(cargo: CargoOficial, resultado: { votos: number }, index: number): boolean {
+        if (index >= cargo.vagas) return false;
+        const minimoNecessario = this.getMinimoVotosParaSerEleito(cargo);
+        return resultado.votos >= minimoNecessario && resultado.votos > 0;
+    }
+
     getResultadosOrdenados(cargo: CargoOficial): { nome: string; votos: number }[] {
 
         // Conta votos para cada candidato

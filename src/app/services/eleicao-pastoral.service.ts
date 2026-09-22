@@ -180,7 +180,13 @@ export class EleicaoPastoralService {
                 votos: contagemVotos.get(c.userId) || 0
             })).sort((a, b) => b.votos - a.votos);
 
-            cargo.vencedores = resultados.slice(0, cargo.vagas).map(r => r.candidato);
+            const totalVotantes = cargo.votos.length;
+            const minimoParaSerEleito = totalVotantes > 0 ? Math.floor(totalVotantes / 2) + 1 : 1;
+
+            const candidatosNoTopVagas = resultados.slice(0, cargo.vagas);
+            cargo.vencedores = candidatosNoTopVagas
+                .filter(r => r.votos >= minimoParaSerEleito && r.votos > 0)
+                .map(r => r.candidato);
 
             const todosFinalizados = eleicaoData.cargos.every(c => c.status === 'finalizado');
 

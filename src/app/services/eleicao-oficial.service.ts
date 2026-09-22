@@ -200,12 +200,19 @@ export class EleicaoOficialService {
                 });
             });
 
-            // Ordenar e pegar Top N
+            // Ordenar e filtrar por quórum mínimo (50% + 1 dos votantes)
             const resultados = Array.from(contagemVotos.entries())
                 .map(([candidatoId, totalVotos]) => ({ candidatoId, totalVotos }))
                 .sort((a, b) => b.totalVotos - a.totalVotos);
 
-            const vencedoresIds = resultados.slice(0, cargo.vagas).map(r => r.candidatoId);
+            const totalVotantes = cargo.votos.length;
+            const minimoParaSerEleito = totalVotantes > 0 ? Math.floor(totalVotantes / 2) + 1 : 1;
+
+            const candidatosNoTopVagas = resultados.slice(0, cargo.vagas);
+            const vencedoresIds = candidatosNoTopVagas
+                .filter(r => r.totalVotos >= minimoParaSerEleito && r.totalVotos > 0)
+                .map(r => r.candidatoId);
+
             cargo.vencedores = cargo.candidatos.filter(c => vencedoresIds.includes(c.userId));
             cargo.status = 'finalizado';
 

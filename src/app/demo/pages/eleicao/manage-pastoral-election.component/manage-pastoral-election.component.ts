@@ -165,6 +165,17 @@ export class ManagePastoralElectionComponent implements OnInit {
         return cargo.votos.filter(v => v.candidatosIds && v.candidatosIds.includes('NULO')).length;
     }
 
+    getMinimoVotosParaSerEleito(cargo: CargoPastoral): number {
+        const totalVotantes = cargo.votos?.length || 0;
+        return totalVotantes > 0 ? Math.floor(totalVotantes / 2) + 1 : 1;
+    }
+
+    isCandidatoEleito(cargo: CargoPastoral, resultado: { votos: number }, index: number): boolean {
+        if (index >= cargo.vagas) return false;
+        const minimoNecessario = this.getMinimoVotosParaSerEleito(cargo);
+        return resultado.votos >= minimoNecessario && resultado.votos > 0;
+    }
+
     getResultadosOrdenados(cargo: CargoPastoral): { nome: string; votos: number }[] {
         const contagemVotos = new Map<string, number>();
         cargo.candidatos.forEach(c => contagemVotos.set(c.userId, 0));

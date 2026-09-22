@@ -152,16 +152,24 @@
 
                 <div class="sanfona-conteudo mt-3" *ngIf="isResultadosExpandidos(cargo.id)">
                     <div class="apuracao-finalizada-container">
-                        <h5>Resultado Oficial da Votação Pastoral</h5>
+                        <div class="d-flex justify-content-between align-items-center mb-3">
+                            <h5 class="m-0">Resultado Oficial da Votação Pastoral</h5>
+                            <span class="text-muted small">
+                                Mínimo p/ eleição (50%+1): <strong>{{ getMinimoVotosParaSerEleito(cargo) }} voto(s)</strong>
+                            </span>
+                        </div>
 
                         <ul class="lista-resultados-apuracao">
                             <li *ngFor="let resultado of getResultadosOrdenados(cargo); let i = index"
-                                [class.vencedor-item]="i < cargo.vagas" [class.outros-item]="i >= cargo.vagas">
+                                [class.vencedor-item]="isCandidatoEleito(cargo, resultado, i)" 
+                                [class.outros-item]="!isCandidatoEleito(cargo, resultado, i)">
 
                                 <span class="nome-candidato">
                                     <span class="posicao-rank">#{{ i + 1 }}</span>
                                     <strong class="nome-txt">{{ resultado.nome }}</strong>
-                                    <span class="badge-status" [class.eleito]="i < cargo.vagas">{{ i < cargo.vagas ? '✅ ELEITO' : 'Não eleito' }}</span>
+                                    <span class="badge-status" [class.eleito]="isCandidatoEleito(cargo, resultado, i)">
+                                        {{ isCandidatoEleito(cargo, resultado, i) ? '✅ ELEITO' : (i < cargo.vagas ? '❌ Não atingiu 50%+1' : 'Não eleito') }}
+                                    </span>
                                 </span>
 
                                 <strong class="votos-candidato">{{ resultado.votos }} votos</strong>
