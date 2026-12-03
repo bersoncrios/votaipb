@@ -4,11 +4,12 @@ import { Router, RouterModule } from '@angular/router';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { AuthService } from 'src/app/services/auth.service';
 import Swal from 'sweetalert2';
+import { ThemeSelectorComponent } from '../../../shared/theme-selector/theme-selector.component';
 
 @Component({
   selector: 'app-reset-password',
   standalone: true,
-  imports: [SharedModule, RouterModule, ReactiveFormsModule],
+  imports: [SharedModule, RouterModule, ReactiveFormsModule, ThemeSelectorComponent],
   templateUrl: './reset-password.component.html',
   styleUrls: ['./reset-password.component.scss', '../../authentication.scss']
 })

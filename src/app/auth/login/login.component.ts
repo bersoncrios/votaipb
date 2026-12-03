@@ -6,11 +6,12 @@ import { Auth } from '@angular/fire/auth';
 
 import { SharedModule } from 'src/app/shared/shared.module';
 import { AuthService } from 'src/app/services/auth.service';
+import { ThemeSelectorComponent } from 'src/app/shared/theme-selector/theme-selector.component';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [SharedModule, RouterModule, ReactiveFormsModule],
+  imports: [SharedModule, RouterModule, ReactiveFormsModule, ThemeSelectorComponent],
   templateUrl: './login.component.html',
   styleUrls: ['./login.component.scss', '../authentication.scss']
 })

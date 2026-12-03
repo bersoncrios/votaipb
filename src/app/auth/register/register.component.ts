@@ -3,11 +3,12 @@ import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angula
 import { Router, RouterModule } from '@angular/router';
 import { SharedModule } from 'src/app/shared/shared.module';
 import { AuthService } from 'src/app/services/auth.service';
+import { ThemeSelectorComponent } from 'src/app/shared/theme-selector/theme-selector.component';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [SharedModule, RouterModule, ReactiveFormsModule],
+  imports: [SharedModule, RouterModule, ReactiveFormsModule, ThemeSelectorComponent],
   templateUrl: './register.component.html',
   styleUrls: ['./register.component.scss', '../authentication.scss']
 })

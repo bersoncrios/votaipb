@@ -1629,3 +1629,18 @@ h1 {
 .landing-v2 .site-footer { border-top: 1px solid #e1e8f0; }
 @media (max-width: 900px) { .dashboard-real-window { grid-template-columns: 106px minmax(0, 1fr); } .landing-v2 .hero-container, .landing-v2 .contact-container { grid-template-columns: 1fr; gap: 35px; } .landing-v2 .product-preview { min-height: 440px; } }
 @media (max-width: 700px) { .real-sidebar { min-height: 310px; padding: 10px 6px; } .real-sidebar .real-brand { margin-bottom: 8px; } .real-sidebar .real-brand img { width: 15px; height: 15px; } .real-sidebar .real-brand strong { font-size: .43rem; } .real-sidebar > b { padding: 5px 3px; font-size: .28rem; } .real-content { padding: 9px; } .real-welcome { min-height: 68px; padding: 10px; } .real-welcome h3 { margin: 6px 0 3px; font-size: .7rem; } .real-welcome p { font-size: .32rem; } .real-welcome button { display: none; } .real-heading { margin: 8px 0 5px; } .real-metrics { gap: 3px; } .real-metrics > div { padding: 6px 4px; } .real-metrics i { width: 15px; height: 15px; font-size: .4rem; } .real-metrics strong { font-size: .55rem; } .real-metrics small { font-size: .2rem; } .real-lists > div { min-height: 38px; padding: 6px; } .real-lists strong { font-size: .3rem; } .landing-v2 .main-nav { display: none; } .landing-v2 .header-cta { display: none; } .landing-v2 .hero-section { padding-top: 48px; } .landing-v2 .hero-content h1 { font-size: 2.65rem; } .landing-v2 .trust-strip { width: calc(100% - 28px); grid-template-columns: 1fr; transform: translateY(-22px); } .landing-v2 .trust-strip div + div { border-top: 1px solid #e3e9f1; border-left: 0; } .landing-v2 .contact-section { padding: 72px 20px; } }
+
+:host-context(.dark-theme) .landing-v2,
+:host-context(.dark-theme) .landing-v2 main { background: #0b1421 !important; color: #e8eef5; }
+:host-context(.dark-theme) .landing-v2 .site-header { background: rgba(11,20,33,.96) !important; border-bottom-color: #263a50 !important; }
+:host-context(.dark-theme) .landing-v2 .hero-section { background: #0f1d2c !important; }
+:host-context(.dark-theme) .landing-v2 .hero-content h1,
+:host-context(.dark-theme) .landing-v2 .section-heading h2,
+:host-context(.dark-theme) .landing-v2 .contact-container h2 { color: #f3f7fb !important; }
+:host-context(.dark-theme) .landing-v2 .hero-content > p,
+:host-context(.dark-theme) .landing-v2 .section-heading p { color: #aebdcd !important; }
+:host-context(.dark-theme) .landing-v2 .modules-section,
+:host-context(.dark-theme) .landing-v2 .contact-section { background: #101d2c !important; }
+:host-context(.dark-theme) .landing-v2 .trust-strip,
+:host-context(.dark-theme) .landing-v2 .modules-grid article,
+:host-context(.dark-theme) .landing-v2 .contact-cta-card { background: #152434 !important; border-color: #2b4055 !important; }

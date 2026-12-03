@@ -7,6 +7,7 @@ import {
 } from '../../../../services/dash.service';
 import { FontAwesomeModule } from '@fortawesome/angular-fontawesome';
 import { FormsModule } from '@angular/forms';
+import { ThemeSelectorComponent } from '../../../../shared/theme-selector/theme-selector.component';
 import Swal from 'sweetalert2';
 import {
   faArchive,
@@ -46,6 +47,7 @@ import {
     FontAwesomeModule,
     RouterModule,
     FormsModule
+    , ThemeSelectorComponent
   ]
 })
 export class DashboardPublicoComponent implements OnInit {

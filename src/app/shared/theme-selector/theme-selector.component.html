@@ -1,0 +1,10 @@
+<button type="button" class="theme-selector-trigger" [matMenuTriggerFor]="themeMenu" aria-label="Escolher aparência">
+  <i class="ti ti-brightness-half"></i>
+  <span>Tema</span>
+  <i class="ti ti-chevron-down"></i>
+</button>
+<mat-menu #themeMenu="matMenu">
+  <button mat-menu-item (click)="themeService.setThemePreference('light')"><i class="ti ti-sun"></i><span>Claro</span></button>
+  <button mat-menu-item (click)="themeService.setThemePreference('dark')"><i class="ti ti-moon"></i><span>Escuro</span></button>
+  <button mat-menu-item (click)="themeService.setThemePreference('system')"><i class="ti ti-device-desktop"></i><span>Usar configuração do sistema</span></button>
+</mat-menu>

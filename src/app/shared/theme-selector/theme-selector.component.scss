@@ -1,0 +1,10 @@
+:host { display: inline-block; }
+.theme-selector-trigger { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 11px; border: 1px solid #dce6ef; border-radius: 10px; background: rgba(255,255,255,.84); color: #526b85; font: inherit; font-size: .75rem; font-weight: 800; cursor: pointer; }
+.theme-selector-trigger:hover { border-color: #9db9d1; background: #f2f7fb; color: #173f65; }
+.theme-selector-trigger i:first-child { font-size: 1rem; }
+.theme-selector-trigger i:last-child { font-size: .8rem; }
+:host-context(.dark-theme) .theme-selector-trigger { border-color: #34475c; background: #1b2a3b; color: #d5e5f3; }
+:host-context(.dark-theme) .theme-selector-trigger:hover { background: #24384d; }
+:host ::ng-deep .mat-mdc-menu-item i { width: 20px; margin-right: 10px; color: #607991; }
+:host-context(.dark-theme) ::ng-deep .mat-mdc-menu-item i { color: #a9cfee; }
+@media (max-width: 520px) { .theme-selector-trigger span { display: none; } .theme-selector-trigger { width: 36px; padding: 0; justify-content: center; } }
