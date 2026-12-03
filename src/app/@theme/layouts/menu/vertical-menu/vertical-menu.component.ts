@@ -14,6 +14,7 @@ import { NgScrollbarModule } from 'ngx-scrollbar';
 // 1. IMPORTE O AUTHSERVICE
 // ===========================================
 import { AuthService } from 'src/app/services/auth.service';
+import { ThemeService } from 'src/app/@theme/services/theme.service';
 
 @Component({
   selector: 'app-vertical-menu',
@@ -26,6 +27,7 @@ export class VerticalMenuComponent {
   private locationStrategy = inject(LocationStrategy);
 
   public authService = inject(AuthService);
+  public themeService = inject(ThemeService);
   profileOpen = false;
   profileName = '';
   profileDescription = '';

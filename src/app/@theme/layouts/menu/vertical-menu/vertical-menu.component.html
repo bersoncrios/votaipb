@@ -33,6 +33,18 @@
     </div>
   </app-card>
 
+  <button type="button" class="sidebar-theme-control" [matMenuTriggerFor]="themeMenu" aria-label="Escolher aparência">
+    <i class="ti ti-brightness-half"></i>
+    <span>Tema</span>
+    <small>Claro, escuro ou sistema</small>
+    <i class="ti ti-chevron-down theme-chevron"></i>
+  </button>
+  <mat-menu #themeMenu="matMenu" class="theme-menu">
+    <button mat-menu-item (click)="themeService.setThemePreference('light')"><i class="ti ti-sun"></i><span>Claro</span></button>
+    <button mat-menu-item (click)="themeService.setThemePreference('dark')"><i class="ti ti-moon"></i><span>Escuro</span></button>
+    <button mat-menu-item (click)="themeService.setThemePreference('system')"><i class="ti ti-device-desktop"></i><span>Usar configuração do sistema</span></button>
+  </mat-menu>
+
   <div class="navbar-content">
     <ul class="nav coded-inner-navbar" (click)="fireOutClick()" aria-hidden="true">
       @for (item of menus(); track item) {

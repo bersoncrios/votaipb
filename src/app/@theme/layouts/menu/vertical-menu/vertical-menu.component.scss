@@ -103,6 +103,41 @@
   .coded-mtext { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 }
 
+.sidebar-theme-control {
+  position: relative;
+  display: grid;
+  grid-template-columns: 20px 1fr 16px;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 9px;
+  width: 100%;
+  margin: 0 0 17px;
+  padding: 10px 11px;
+  border: 1px solid #e0e9f2;
+  border-radius: 12px;
+  background: #f8fafc;
+  color: #526b85;
+  text-align: left;
+  cursor: pointer;
+}
+.sidebar-theme-control > i:first-child { grid-row: span 2; color: #2563a6; font-size: 1.1rem; }
+.sidebar-theme-control span { color: #243c57; font-size: .78rem; font-weight: 800; }
+.sidebar-theme-control small { color: #8496a9; font-size: .62rem; }
+.sidebar-theme-control .theme-chevron { grid-column: 3; grid-row: 1 / span 2; color: #8aa0b7; font-size: .9rem; }
+.sidebar-theme-control:hover { border-color: #b8cde0; background: #f1f6fb; }
+:host-context(.dark-theme) .sidebar-theme-control { border-color: #30465d; background: #17283a; color: #adc0d2; }
+:host-context(.dark-theme) .sidebar-theme-control span { color: #e5edf4; }
+:host-context(.dark-theme) .sidebar-theme-control small { color: #91a7bb; }
+:host-context(.dark-theme) .sidebar-theme-control > i:first-child { color: #9cccf1; }
+
+:host ::ng-deep .theme-menu .mat-mdc-menu-item i {
+  width: 20px;
+  margin-right: 10px;
+  color: #607991;
+  font-size: 1rem;
+}
+:host-context(.dark-theme) ::ng-deep .theme-menu .mat-mdc-menu-item i { color: #a9cfee; }
+
 .profile-dialog-backdrop {
   position: fixed;
   inset: 0;

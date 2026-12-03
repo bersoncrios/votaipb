@@ -61,6 +61,77 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Dark mode: surfaces em camadas e contraste confortável, sem preto absoluto. */
+body.dark-theme {
+  background: #0e1825 !important;
+  color: #e6edf5;
+  color-scheme: dark;
+}
+
+body.dark-theme .vota-app-shell,
+body.dark-theme .vota-main-content { background: #0e1825; }
+body.dark-theme .vota-sidebar { border-color: #24384d; background: #121f2e; box-shadow: 8px 0 24px rgba(0,0,0,.18); }
+body.dark-theme .vota-sidebar-brand, body.dark-theme .vota-sidebar-heading { color: #e6edf5; }
+body.dark-theme .vota-header-nav { background: rgba(18,31,46,.92); border-color: #263a50; box-shadow: 0 8px 24px rgba(0,0,0,.16); }
+body.dark-theme .vota-nav-pills { background: #162638; border-color: #2b4055; }
+body.dark-theme .vota-nav-pills .nav-pill { color: #b5c4d4; }
+body.dark-theme .vota-nav-pills .nav-pill:hover { color: #fff; background: #22384e; }
+body.dark-theme .vota-nav-pills .nav-pill.active { background: #2b6da8; color: #fff; }
+body.dark-theme .vota-logo-brand .vota-brand-text { color: #f3f7fb; }
+body.dark-theme .vota-logo-brand .highlight { color: #82b9e8; }
+
+body.dark-theme .vota-dashboard-shell { color: #e6edf5; }
+body.dark-theme .dashboard-welcome { border-color: #315775; background: linear-gradient(112deg, #132f4d, #1d567e); }
+body.dark-theme .dashboard-welcome p { color: #c4d6e7; }
+body.dark-theme .section-heading-row h2,
+body.dark-theme .list-header h2,
+body.dark-theme .quick-actions-card h2,
+body.dark-theme .eleicao-title-text { color: #edf3f8; }
+body.dark-theme .stat-glass-card,
+body.dark-theme .list-glass-card,
+body.dark-theme .quick-actions-card { border-color: #2a3d52; background: #152434; box-shadow: 0 7px 18px rgba(0,0,0,.14); }
+body.dark-theme .stat-card-icon { background: #1c3855; color: #8fc5f2; }
+body.dark-theme .stat-value { color: #f4f8fb; }
+body.dark-theme .stat-title, body.dark-theme .quick-actions-card p { color: #9eb0c2; }
+body.dark-theme .quick-action { border-color: #2a3d52; color: #aab9c8; }
+body.dark-theme .quick-action strong { color: #e5edf4; }
+body.dark-theme .quick-action small { color: #9eb0c2; }
+body.dark-theme .quick-action:hover strong { color: #9bd0fa; }
+body.dark-theme .table-container th { color: #93a8bc; }
+body.dark-theme .table-container td { color: #dbe5ee; }
+body.dark-theme .table-container tr { border-color: #2a3d52; }
+body.dark-theme .btn-action-round { border-color: #38516a; background: #1b2c3f; color: #9cccf1; }
+body.dark-theme .btn-action-round:hover { background: #2c73ad; color: #fff; }
+body.dark-theme .empty-state-box { color: #91a6ba; }
+
+body.dark-theme .landing-v2 { background: #0e1825; color: #e6edf5; }
+body.dark-theme .landing-v2 .site-header { background: rgba(14,24,37,.94); border-color: #263a50; }
+body.dark-theme .landing-v2 .brand, body.dark-theme .landing-v2 .header-login { color: #edf3f8; }
+body.dark-theme .landing-v2 .main-nav a { color: #aebed0; }
+body.dark-theme .landing-v2 .main-nav a:hover { color: #9bd0fa; }
+body.dark-theme .landing-v2 .hero-section { background: linear-gradient(180deg, #101f31 0%, #0e1825 100%); }
+body.dark-theme .landing-v2 .hero-content h1,
+body.dark-theme .landing-v2 .section-heading h2,
+body.dark-theme .landing-v2 .modules-grid h3,
+body.dark-theme .landing-v2 .contact-container h2 { color: #f2f6fa; }
+body.dark-theme .landing-v2 .hero-content > p,
+body.dark-theme .landing-v2 .section-heading p,
+body.dark-theme .landing-v2 .modules-grid p { color: #aebed0; }
+body.dark-theme .landing-v2 .hero-text-link { color: #9bd0fa; }
+body.dark-theme .landing-v2 .trust-strip,
+body.dark-theme .landing-v2 .modules-grid article,
+body.dark-theme .landing-v2 .contact-cta-card { border-color: #2a3d52; background: #152434; box-shadow: 0 10px 26px rgba(0,0,0,.16); }
+body.dark-theme .landing-v2 .trust-strip div + div { border-color: #2a3d52; }
+body.dark-theme .landing-v2 .trust-strip div, body.dark-theme .landing-v2 .contact-details span { color: #aebed0; }
+body.dark-theme .landing-v2 .trust-strip strong, body.dark-theme .landing-v2 .contact-cta-card h3 { color: #edf3f8; }
+body.dark-theme .landing-v2 .modules-section, body.dark-theme .landing-v2 .contact-section { background: #101d2c; }
+body.dark-theme .landing-v2 .contact-cta-card p { color: #aebed0; }
+body.dark-theme .landing-v2 .site-footer { border-color: #263a50; color: #9eb0c2; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+}
+
 .eleicao-page-title {
   width: min(1080px, calc(100% - 40px));
   margin: 0 auto 1rem;
@@ -364,3 +435,124 @@ input.form-control, textarea.form-control, .glass-input {
     box-shadow: none !important;
   }
 }
+
+/* Dark theme coverage for legacy feature screens. */
+body.dark-theme .vota-app-shell .list-container,
+body.dark-theme .vota-app-shell .eleicao-wizard-container,
+body.dark-theme .vota-app-shell .card-inscricao,
+body.dark-theme .vota-app-shell .cargo-card,
+body.dark-theme .vota-app-shell .votacao-glass-card,
+body.dark-theme .vota-app-shell .votacao-container {
+  color: #e6edf5;
+}
+
+body.dark-theme .vota-app-shell .list-container h1,
+body.dark-theme .vota-app-shell .list-container h2,
+body.dark-theme .vota-app-shell .list-container h3,
+body.dark-theme .vota-app-shell .card-title,
+body.dark-theme .vota-app-shell .eleicao-wizard-container > h1,
+body.dark-theme .vota-app-shell .mat-step-form h2 { color: #edf3f8 !important; }
+
+body.dark-theme .vota-app-shell .subtitle-text,
+body.dark-theme .vota-app-shell .card-info,
+body.dark-theme .vota-app-shell .mat-step-form > p,
+body.dark-theme .vota-app-shell .empty-state p,
+body.dark-theme .vota-app-shell .admin-desc { color: #aebdcd !important; }
+
+body.dark-theme .vota-app-shell .eleicao-card,
+body.dark-theme .vota-app-shell .eleicao-wizard-container,
+body.dark-theme .vota-app-shell .card-inscricao,
+body.dark-theme .vota-app-shell .cargo-card,
+body.dark-theme .vota-app-shell .votacao-glass-card {
+  border-color: #2b4055 !important;
+  background: #152434 !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.16) !important;
+}
+
+body.dark-theme .vota-app-shell .card-footer,
+body.dark-theme .vota-app-shell .step-nav-footer,
+body.dark-theme .vota-app-shell .header-divider,
+body.dark-theme .vota-app-shell hr { border-color: #2b4055 !important; }
+body.dark-theme .vota-app-shell .admin-view-banner { border-color: #3a4e73 !important; background: linear-gradient(135deg, #202b49, #302544) !important; }
+body.dark-theme .vota-app-shell .filtro-visao-group { border-color: #40566d !important; background: #182a3c !important; }
+body.dark-theme .vota-app-shell .btn-filtro { color: #b7c6d5 !important; }
+body.dark-theme .vota-app-shell .btn-filtro.active { background: #2c73ad !important; color: #fff !important; }
+body.dark-theme .vota-app-shell .empty-state { border-color: #2b4055 !important; background: #152434 !important; }
+body.dark-theme .vota-app-shell .empty-icon-circle { background: #1c3855 !important; color: #9cccf1 !important; }
+
+body.dark-theme .vota-app-shell .mat-horizontal-stepper-header-container { border-color: #2b4055; background: #182a3c; }
+body.dark-theme .vota-app-shell .mat-horizontal-stepper-header:hover:not([aria-disabled='true']) { background: #22384e; }
+body.dark-theme .vota-app-shell .mat-step-label { color: #aebdcd; }
+body.dark-theme .vota-app-shell .mat-step-label-selected { color: #9cccf1; }
+body.dark-theme .vota-app-shell .mat-step-icon { background: #2a4866; color: #e6edf5; }
+body.dark-theme .vota-app-shell .mat-step-icon-selected { background: #2c73ad; }
+body.dark-theme .vota-app-shell .mat-mdc-form-field { --mdc-outlined-text-field-outline-color: #40566d; --mdc-outlined-text-field-hover-outline-color: #6d91b1; --mdc-outlined-text-field-focus-outline-color: #79b9eb; }
+body.dark-theme .vota-app-shell .mat-mdc-form-field .mdc-floating-label,
+body.dark-theme .vota-app-shell .mat-mdc-form-field input,
+body.dark-theme .vota-app-shell .mat-mdc-form-field textarea { color: #e6edf5 !important; }
+body.dark-theme .vota-app-shell input,
+body.dark-theme .vota-app-shell textarea,
+body.dark-theme .vota-app-shell select { border-color: #40566d !important; background: #122131 !important; color: #e6edf5 !important; }
+body.dark-theme .vota-app-shell input::placeholder,
+body.dark-theme .vota-app-shell textarea::placeholder { color: #8297ab !important; }
+
+body.dark-theme .vota-app-shell .modal-content,
+body.dark-theme .vota-app-shell .modal-dialog,
+body.dark-theme .vota-app-shell .modal-list-body,
+body.dark-theme .vota-app-shell .swal2-popup { background: #152434 !important; color: #e6edf5 !important; }
+body.dark-theme .vota-app-shell .modal-header,
+body.dark-theme .vota-app-shell .modal-footer { border-color: #2b4055 !important; }
+body.dark-theme .vota-app-shell .modal-content h1,
+body.dark-theme .vota-app-shell .modal-content h2,
+body.dark-theme .vota-app-shell .modal-content h3,
+body.dark-theme .vota-app-shell .modal-content strong { color: #edf3f8 !important; }
+body.dark-theme .vota-app-shell .mat-mdc-paginator { background: transparent; color: #b7c6d5; }
+body.dark-theme .vota-app-shell .mat-mdc-paginator .mat-mdc-icon-button { color: #b7c6d5; }
+
+/* Stepper surfaces: Angular Material's default app background must not leak
+   into the dark form as a gray slab. */
+body.dark-theme .vota-app-shell .mat-app-background,
+body.dark-theme .vota-app-shell .mat-stepper-horizontal,
+body.dark-theme .vota-app-shell .mat-horizontal-content-container,
+body.dark-theme .vota-app-shell .mat-stepper-horizontal-line { background: #152434 !important; }
+body.dark-theme .vota-app-shell .mat-horizontal-content-container { color: #e6edf5; }
+body.dark-theme .vota-app-shell .mat-step-form { color: #e6edf5; }
+body.dark-theme .vota-app-shell .mat-step-form h2,
+body.dark-theme .vota-app-shell .mat-step-form h3,
+body.dark-theme .vota-app-shell .mat-step-form h4 { color: #edf3f8 !important; }
+body.dark-theme .vota-app-shell .mat-step-form p { color: #aebdcd !important; }
+body.dark-theme .vota-app-shell .mat-mdc-text-field-wrapper,
+body.dark-theme .vota-app-shell .mat-mdc-form-field-flex { background: #122131 !important; }
+body.dark-theme .vota-app-shell .mat-mdc-form-field .mdc-text-field--outlined { background: #122131 !important; }
+body.dark-theme .vota-app-shell .mat-mdc-form-field .mdc-text-field__input,
+body.dark-theme .vota-app-shell .mat-mdc-form-field .mat-mdc-input-element { color: #edf3f8 !important; caret-color: #9cccf1; }
+body.dark-theme .vota-app-shell .mat-mdc-form-field .mdc-floating-label { color: #aebdcd !important; }
+body.dark-theme .vota-app-shell .mat-mdc-form-field.mat-focused .mdc-floating-label { color: #9cccf1 !important; }
+body.dark-theme .vota-app-shell .add-membro-form,
+body.dark-theme .vota-app-shell .cargo-config-card,
+body.dark-theme .vota-app-shell .cargo-tab-content { border-color: #2b4055 !important; background: #182a3c !important; }
+body.dark-theme .vota-app-shell .membro-card-glass,
+body.dark-theme .vota-app-shell .candidato-card-glass { border-color: #30465d !important; background: #1b2d40 !important; }
+body.dark-theme .vota-app-shell .membro-nome,
+body.dark-theme .vota-app-shell .candidato-nome { color: #edf3f8 !important; }
+body.dark-theme .vota-app-shell .membro-id-tag,
+body.dark-theme .vota-app-shell .candidato-tag { color: #9eb0c2 !important; }
+body.dark-theme .vota-app-shell .step-nav-footer { background: transparent !important; }
+body.dark-theme .vota-app-shell .btn-step-prev { border-color: #526b85 !important; color: #b7c6d5 !important; background: transparent !important; }
+body.dark-theme .vota-app-shell .import-button,
+body.dark-theme .vota-app-shell .add-cargo-button,
+body.dark-theme .vota-app-shell .btn-action-pill { color: #b9d7ee !important; border-color: #52728f !important; }
+
+/* The footer belongs to the authenticated shell, so it must follow the same
+   surface palette on every viewport. */
+body.dark-theme .theme-footer {
+  color: #aebdcd !important;
+  border-top-color: #2b4055 !important;
+  background: #121f2e !important;
+  box-shadow: 0 -6px 18px rgba(0,0,0,.16);
+}
+body.dark-theme .theme-footer a { color: #9cccf1 !important; }
+body.dark-theme .theme-footer a:hover { color: #d3ebff !important; }
+body.dark-theme .theme-footer .legal-disclaimer { color: #91a6ba !important; }
+body.dark-theme .theme-footer .legal-disclaimer strong { color: #c5d5e4 !important; }
+body.dark-theme .theme-footer .legal-disclaimer i { color: #9cccf1 !important; }

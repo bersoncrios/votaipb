@@ -507,3 +507,25 @@
   :host .eleicoes-grid { grid-template-columns: 1fr; }
   :host .eleicao-card .card-footer { flex-wrap: wrap; }
 }
+
+/* Keep the global election list aligned with the officer/pastoral lists. */
+:host .empty-state .btn-criar-nova {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: .75rem 1.35rem;
+  border: 0;
+  border-radius: 50px;
+  background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+  color: #fff !important;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, .25);
+}
+
+:host .empty-state .btn-criar-nova:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  color: #fff !important;
+  transform: translateY(-2px);
+}
