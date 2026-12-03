@@ -1,250 +1,41 @@
-<div class="lp-container">
+<div class="lp-container landing-v2">
   <header class="site-header">
-    <a class="brand" routerLink="/" aria-label="Vota IPB — página inicial"
-      ><img src="assets/images/logo.png" alt="" class="brand-mark" /><span>Vota <strong>IPB</strong></span></a
-    >
-    <nav class="main-nav" aria-label="Navegação principal"
-      ><a href="#como-funciona">Como funciona</a><a href="#recursos">Recursos</a><a href="#seguranca">Segurança</a
-      ><a href="#contato">Contato</a></nav
-    >
-    <div class="header-actions"><a routerLink="/auth/login" class="header-login">Entrar</a></div>
+    <a class="brand" routerLink="/" aria-label="Vota IPB — página inicial"><img src="assets/images/logo.png" alt="" class="brand-mark" /><span>Vota <strong>IPB</strong></span></a>
+    <nav class="main-nav" aria-label="Navegação principal"><a href="#como-funciona">Como funciona</a><a href="#recursos">Para quem é</a><a href="#seguranca">Segurança</a></nav>
+    <div class="header-actions"><a routerLink="/auth/login" class="header-login">Entrar</a><a routerLink="/auth/login" class="header-cta">Acessar painel</a></div>
   </header>
+
   <main>
-    <section class="hero-section" aria-labelledby="hero-title"
-      ><div class="hero-container"
-        ><div class="hero-content"
-          ><span class="eyebrow"><i></i>Eleições digitais para igrejas</span
-          ><h1 id="hero-title">Mais clareza e segurança para cada decisão.</h1
-          ><p
-            >Organize eleições pastorais, de oficiais e de sociedades em uma única plataforma — simples para os membros e completa para a
-            liderança.</p
-          ><div class="hero-actions"
-            ><a routerLink="/auth/login" class="btn btn--primary btn--hero">Acessar painel</a
-            ><a href="#como-funciona" class="btn btn--secondary btn--hero">Conhecer a plataforma</a></div
-          ><div class="hero-trust"
-            ><span><fa-icon [icon]="faCheckCircle"></fa-icon> Votação pelo celular</span
-            ><span><fa-icon [icon]="faShieldAlt"></fa-icon> Controle por eleição</span
-            ><span><fa-icon [icon]="faChartLine"></fa-icon> Apuração em tempo real</span></div
-          ></div
-        >
-        <div class="product-preview" aria-label="Prévia do painel de eleições"
-          ><div class="preview-orb"></div
-          ><div class="dashboard-window"
-            ><div class="window-bar"
-              ><span class="window-dots">•••</span><span>Painel de eleições</span><b><i></i> online</b></div
-            ><div class="dashboard-body"
-              ><aside
-                ><div class="preview-logo"><img src="assets/images/logo.png" alt="" /></div><i class="active"></i><i></i><i></i
-                ><i></i></aside
-              ><div class="preview-content"
-                ><div class="preview-heading"
-                  ><div><small>VISÃO GERAL</small><strong>Olá, administrador</strong></div
-                  ><em>A</em></div
-                ><div class="preview-stats"
-                  ><div><span>Eleições</span><strong>24</strong><small>+12% este mês</small></div
-                  ><div><span>Votantes</span><strong>1.284</strong><small>8 comunidades</small></div
-                  ><div><span>Concluídas</span><strong>18</strong><small>finalizadas</small></div></div
-                ><div class="preview-card"
-                  ><div
-                    ><span><i></i> Em andamento</span><small>Atualizado agora</small></div
-                  ><strong>Eleição de Presbíteros 2025</strong><div class="progress"><i></i></div
-                  ><small>186 votos registrados <b>74%</b></small></div
-                ><div class="chart-card"
-                  ><strong>Atividade de votação</strong><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div
-          ><div class="dashboard-real-window" aria-hidden="true">
-            <div class="real-topbar"
-              ><div class="real-brand"
-                ><img src="assets/images/logo.png" alt="" /><strong>Vota<span>IPB</span></strong
-                ><small>v2.0 BETA</small></div
-              ><nav
-                ><b>▦</b> Dashboard <span>Eleições</span><span>Oficiais</span><span>Pastores</span><span>Inscrições</span
-                ><span>Sobre</span></nav
-              ><div class="real-user"><i>0</i><em>AB</em></div></div
-            >
-            <div class="real-main"
-              ><div class="real-welcome"
-                ><div
-                  ><small>✦ VotaIPB · Painel ao vivo da igreja</small><h3>Bem-vindo(a), Ana!</h3
-                  ><p>Gerencie votações com transparência, segurança e simplicidade.</p></div
-                ><button>＋ Criar eleição</button></div
-              >
-              <div class="real-module-row"
-                ><div
-                  ><i class="module-blue"></i><strong>Diretorias &amp;<br />Sociedades</strong><small>UMP, SAF, UPH, UPA</small
-                  ><b>›</b></div
-                ><div
-                  ><i class="module-cyan"></i><strong>Eleições de<br />Oficiais</strong><small>Presbíteros &amp; Diáconos</small
-                  ><b>›</b></div
-                ><div
-                  ><i class="module-purple"></i><strong>Eleição para<br />Pastores</strong><small>Pastor titular &amp; auxiliar</small
-                  ><b>›</b></div
-                ><div
-                  ><i class="module-orange"></i><strong>Ver todas as<br />eleições</strong><small>Histórico &amp; ativas</small
-                  ><b>›</b></div
-                ></div
-              >
-              <div class="real-metrics"
-                ><div><i>▥</i><strong>6</strong><small>TOTAL DE ELEIÇÕES</small></div
-                ><div><i>□</i><strong>0</strong><small>AGENDADAS</small></div
-                ><div><i>⌛</i><strong>0</strong><small>EM ANDAMENTO</small></div
-                ><div><i>✓</i><strong>6</strong><small>CONCLUÍDAS</small></div></div
-              >
-              <div class="real-lists"
-                ><div><strong>⚡ Eleições ativas &amp; agendadas</strong><b>0</b></div
-                ><div><strong>✓ Eleições concluídas</strong><b>6</b></div></div
-              >
-            </div> </div
-          ><div class="preview-float preview-float--secure"
-            ><fa-icon [icon]="faShieldAlt"></fa-icon><span><strong>Processo protegido</strong><small>Dados sob controle</small></span></div
-          ><div class="preview-float preview-float--result"
-            ><fa-icon [icon]="faCheckCircle"></fa-icon><span><strong>Resultado pronto</strong><small>Apuração concluída</small></span></div
-          ></div
-        >
-      </div></section
-    >
-    <section class="trust-strip"
-      ><div
-        ><fa-icon [icon]="faBolt"></fa-icon><span><strong>Agilidade</strong> do cadastro ao resultado</span></div
-      ><div
-        ><fa-icon [icon]="faMobileAlt"></fa-icon><span><strong>Acessível</strong> em qualquer dispositivo</span></div
-      ><div
-        ><fa-icon [icon]="faUsers"></fa-icon><span><strong>Organizado</strong> para cada comunidade</span></div
-      ></section
-    >
-    <section class="lp-section process-section" id="como-funciona"
-      ><div class="section-heading section-heading--left"
-        ><span class="section-eyebrow">Como funciona</span><h2>Uma experiência simples para todos os envolvidos.</h2
-        ><p>Da preparação da eleição à ata final, cada etapa fica mais clara e fácil de acompanhar.</p></div
-      ><div class="process-grid"
-        ><article
-          ><b>01</b><fa-icon [icon]="faEdit"></fa-icon><h3>Configure</h3
-          ><p>Cadastre cargos, candidatos e membros elegíveis com poucos passos.</p></article
-        ><article
-          ><b>02</b><fa-icon [icon]="faPaperPlane"></fa-icon><h3>Compartilhe</h3
-          ><p>Envie o acesso para os votantes e acompanhe o andamento.</p></article
-        ><article
-          ><b>03</b><fa-icon [icon]="faChartLine"></fa-icon><h3>Apure</h3
-          ><p>Visualize os resultados e gere um registro organizado.</p></article
-        ></div
-      ></section
-    >
-    <section class="modules-section" id="recursos"
-      ><div class="lp-section"
-        ><div class="section-heading"
-          ><span class="section-eyebrow">Uma plataforma, vários contextos</span><h2>Feita para a rotina da igreja.</h2
-          ><p>Recursos que respeitam a forma como as comunidades organizam suas decisões.</p></div
-        ><div class="modules-grid"
-          ><article
-            ><fa-icon [icon]="faUsers"></fa-icon><small>Sociedades internas</small><h3>Diretorias organizadas</h3
-            ><p>Configure cargos e membros votantes para UMP, UPH, SAF, UPA e UCP.</p><a href="#contato">Conhecer recurso ↗</a></article
-          ><article
-            ><fa-icon [icon]="faGavel"></fa-icon><small>Oficiais da igreja</small><h3>Processos solenes</h3
-            ><p>Gerencie eleições de presbíteros e diáconos com múltiplos escrutínios.</p
-            ><a href="#contato">Conhecer recurso ↗</a></article
-          ><article
-            ><fa-icon [icon]="faUserTie"></fa-icon><small>Corpo pastoral</small><h3>Eleição pastoral</h3
-            ><p>Controle candidatos, elegibilidade e etapas da escolha de pastores.</p><a href="#contato">Conhecer recurso ↗</a></article
-          ></div
-        ></div
-      ></section
-    >
-    <section class="security-section" id="seguranca"
-      ><div
-        ><span class="section-eyebrow">Segurança e transparência</span><h2>Confiança em cada etapa do processo.</h2
-        ><p>Controles para que a liderança acompanhe a eleição com tranquilidade e os membros votem com simplicidade.</p
-        ><div class="security-list"
-          ><div
-            ><fa-icon [icon]="faLock"></fa-icon
-            ><span><strong>Acesso controlado</strong><small>Área administrativa protegida para cada organização.</small></span></div
-          ><div
-            ><fa-icon [icon]="faCheckCircle"></fa-icon
-            ><span><strong>Elegibilidade validada</strong><small>Lista de votantes configurada para cada eleição.</small></span></div
-          ><div
-            ><fa-icon [icon]="faFileInvoice"></fa-icon
-            ><span><strong>Resultados organizados</strong><small>Dados claros para acompanhamento e registro.</small></span></div
-          ></div
-        ></div
-      ><div class="security-stat"
-        ><fa-icon [icon]="faShieldAlt"></fa-icon><strong>Controle</strong><span>do início ao fim</span
-        ><div><b>100%</b><small>visibilidade</small></div></div
-      ></section
-    >
-    <section class="lp-section stats-section" id="numeros"
-      ><div class="section-heading"
-        ><span class="section-eyebrow">O ecossistema Vota IPB</span><h2>Uma visão real da plataforma.</h2
-        ><p>Números atualizados a partir das eleições registradas no sistema.</p></div
-      ><div *ngIf="stats" class="stats-grid"
-        ><article
-          ><fa-icon [icon]="faArchive"></fa-icon><span>Eleições registradas</span><strong>{{ displayStats.total | number }}</strong
-          ><small>em todos os módulos</small></article
-        ><article
-          ><fa-icon [icon]="faCheckCircle"></fa-icon><span>Concluídas</span><strong>{{ displayStats.finalizada | number }}</strong
-          ><small>processos finalizados</small></article
-        ><article
-          ><fa-icon [icon]="faSyncAlt"></fa-icon><span>Ao vivo agora</span><strong>{{ displayStats.emAndamento | number }}</strong
-          ><small>em andamento</small></article
-        ><article
-          ><fa-icon [icon]="faCalendarAlt"></fa-icon><span>Programadas</span><strong>{{ displayStats.agendada | number }}</strong
-          ><small>próximas eleições</small></article
-        ></div
-      ></section
-    >
-    <section class="lp-section contact-section" id="contato"
-      ><div class="contact-container"
-        ><div
-          ><span class="section-eyebrow">Vamos conversar</span><h2>Quer levar mais organização para a próxima eleição?</h2
-          ><p>Conte um pouco sobre a sua necessidade. Podemos mostrar como o Vota IPB se adapta à sua igreja ou concílio.</p
-          ><div class="contact-details"
-            ><span><fa-icon [icon]="faEnvelope"></fa-icon> Resposta direta por e-mail</span
-            ><span><fa-icon [icon]="faShieldAlt"></fa-icon> Orientação para lideranças</span></div
-          ></div
-        ><div class="contact-form-wrapper"
-          ><form (ngSubmit)="onSubmit()" class="contact-form"
-            ><label
-              >Nome completo<input
-                type="text"
-                name="name"
-                [(ngModel)]="contactForm.name"
-                placeholder="Como podemos chamar você?"
-                required
-                [disabled]="isSending" /></label
-            ><label
-              >E-mail<input
-                type="email"
-                name="email"
-                [(ngModel)]="contactForm.email"
-                placeholder="seu@email.com"
-                required
-                [disabled]="isSending" /></label
-            ><label
-              >Telefone / WhatsApp <small>(opcional)</small
-              ><input type="tel" name="phone" [(ngModel)]="contactForm.phone" placeholder="(00) 00000-0000" [disabled]="isSending" /></label
-            ><label class="full-width"
-              >Como podemos ajudar?<textarea
-                name="message"
-                [(ngModel)]="contactForm.message"
-                rows="4"
-                placeholder="Conte brevemente sobre a sua igreja ou eleição..."
-                required
-                [disabled]="isSending"
-              ></textarea></label
-            ><button type="submit" class="btn btn--primary btn--block" [disabled]="isSending"
-              ><span *ngIf="!isSending">Enviar mensagem <fa-icon [icon]="faPaperPlane"></fa-icon></span
-              ><span *ngIf="isSending">Enviando...</span></button
-            ></form
-          ></div
-        ></div
-      ></section
-    >
-    <section class="cta-section"
-      ><span class="section-eyebrow">Pronto para começar?</span><h2>Decisões importantes merecem um processo claro.</h2
-      ><p>Acesse o painel e organize a próxima eleição da sua igreja.</p
-      ><div><a routerLink="/auth/login" class="btn btn--white">Acessar painel</a></div></section
-    >
+    <section class="hero-section" aria-labelledby="hero-title">
+      <div class="hero-container">
+        <div class="hero-content">
+          <span class="eyebrow"><i></i> Decisões importantes merecem clareza</span>
+          <h1>Organize a eleição. Preserve a confiança.</h1>
+          <p>O Vota IPB ajuda igrejas e lideranças a preparar, acompanhar e registrar eleições com um processo simples para todos.</p>
+          <div class="hero-actions"><a routerLink="/auth/login" class="btn btn--primary btn--hero">Acessar o painel <fa-icon [icon]="faArrowRight"></fa-icon></a><a href="#como-funciona" class="hero-text-link">Entenda como funciona <fa-icon [icon]="faArrowRight"></fa-icon></a></div>
+          <div class="hero-trust"><span><fa-icon [icon]="faShieldAlt"></fa-icon> Controle para a liderança</span><span><fa-icon [icon]="faMobileAlt"></fa-icon> Simples no celular</span></div>
+        </div>
+        <div class="product-preview" aria-label="Demonstração do painel Vota IPB">
+          <div class="preview-orb"></div>
+          <div class="dashboard-real-window" aria-hidden="true">
+            <div class="real-sidebar"><div class="real-brand"><img src="assets/images/logo.png" alt="" /><strong>Vota <span>IPB</span></strong></div><small>MENU PRINCIPAL</small><b class="real-nav-active">⌂&nbsp; Dashboard</b><b>ⓘ&nbsp; Sobre</b><small>ELEIÇÕES</small><b>＋&nbsp; Registrar eleição</b><b>☷&nbsp; Gerenciar eleições</b></div>
+            <div class="real-content"><div class="real-welcome"><div><small>● PAINEL DA IGREJA MODELO</small><h3>Olá, administrador.</h3><p>Acompanhe suas eleições e veja o que precisa de atenção.</p></div><button>＋&nbsp; Criar eleição</button></div><div class="real-heading"><small>VISÃO GERAL</small><strong>Resumo das eleições</strong></div><div class="real-metrics"><div><i>▥</i><strong>5</strong><small>TOTAL DE ELEIÇÕES</small></div><div><i>□</i><strong>1</strong><small>AGENDADAS</small></div><div><i>⌛</i><strong>2</strong><small>EM ANDAMENTO</small></div><div><i>✓</i><strong>2</strong><small>CONCLUÍDAS</small></div></div><div class="real-lists"><div><small>ACOMPANHE AGORA</small><strong>Eleição de diretoria</strong><b>EM ANDAMENTO</b></div><div><small>AÇÕES RÁPIDAS</small><strong>Nova eleição pastoral</strong><b>ABRIR</b></div></div></div>
+          </div>
+          <div class="preview-float preview-float--secure"><fa-icon [icon]="faShieldAlt"></fa-icon><span><strong>Processo protegido</strong><small>Dados sob controle</small></span></div>
+          <div class="preview-float preview-float--result"><fa-icon [icon]="faCheckCircle"></fa-icon><span><strong>Resultado organizado</strong><small>Registro claro para a igreja</small></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Benefícios principais"><div><fa-icon [icon]="faUsers"></fa-icon><span><strong>Para cada comunidade</strong> diferentes tipos de eleição</span></div><div><fa-icon [icon]="faBolt"></fa-icon><span><strong>Sem complicação</strong> do cadastro ao resultado</span></div><div><fa-icon [icon]="faLock"></fa-icon><span><strong>Com responsabilidade</strong> acesso e elegibilidade controlados</span></div></section>
+
+    <section class="lp-section process-section" id="como-funciona"><div class="section-heading section-heading--left"><span class="section-eyebrow">Um processo mais claro</span><h2>Menos improviso. Mais tranquilidade para decidir.</h2><p>A plataforma acompanha cada etapa da eleição sem tirar a importância do momento ou da liderança.</p></div><div class="process-grid"><article><b>01</b><fa-icon [icon]="faEdit"></fa-icon><h3>Prepare</h3><p>Cadastre cargos, candidatos e membros elegíveis em um só lugar.</p></article><article><b>02</b><fa-icon [icon]="faPaperPlane"></fa-icon><h3>Conduza</h3><p>Compartilhe o acesso e acompanhe a votação com clareza.</p></article><article><b>03</b><fa-icon [icon]="faChartLine"></fa-icon><h3>Registre</h3><p>Apure os resultados e mantenha um histórico organizado.</p></article></div></section>
+
+    <section class="modules-section" id="recursos"><div class="lp-section"><div class="section-heading"><span class="section-eyebrow">Feito para a rotina da igreja</span><h2>Um só processo para diferentes contextos.</h2><p>Escolha o formato que corresponde à sua comunidade e mantenha o controle de cada etapa.</p></div><div class="modules-grid"><article><fa-icon [icon]="faUsers"></fa-icon><small>Sociedades e diretorias</small><h3>Organize as escolhas da comunidade</h3><p>Diretorias, sociedades internas e outras eleições com cargos e votantes definidos.</p><a routerLink="/auth/login">Conhecer o painel <span>↗</span></a></article><article><fa-icon [icon]="faGavel"></fa-icon><small>Oficiais da igreja</small><h3>Conduza processos solenes</h3><p>Gerencie eleições de presbíteros e diáconos com múltiplos escrutínios.</p><a routerLink="/auth/login">Conhecer o painel <span>↗</span></a></article><article><fa-icon [icon]="faUserTie"></fa-icon><small>Corpo pastoral</small><h3>Dê forma à próxima etapa</h3><p>Controle candidatos, elegibilidade e votação pastoral em uma experiência única.</p><a routerLink="/auth/login">Conhecer o painel <span>↗</span></a></article></div></div></section>
+
+    <section class="security-section" id="seguranca"><div><span class="section-eyebrow">Confiança em cada etapa</span><h2>A tecnologia organiza. A liderança conduz.</h2><p>O Vota IPB foi pensado para dar visibilidade ao processo sem substituir o cuidado e a responsabilidade de quem lidera a igreja.</p><div class="security-list"><div><fa-icon [icon]="faLock"></fa-icon><span><strong>Acesso controlado</strong><small>Área administrativa protegida para cada organização.</small></span></div><div><fa-icon [icon]="faCheckCircle"></fa-icon><span><strong>Elegibilidade validada</strong><small>Lista de votantes configurada para cada eleição.</small></span></div><div><fa-icon [icon]="faFileInvoice"></fa-icon><span><strong>Resultados organizados</strong><small>Informações claras para acompanhamento e registro.</small></span></div></div></div><div class="security-stat"><div class="security-stat-head"><fa-icon [icon]="faShieldAlt"></fa-icon><span><strong>Clareza no processo</strong><small>Do primeiro cadastro ao resultado final.</small></span></div><div class="security-stat-grid"><div><b>01</b><small>preparar</small></div><div><b>02</b><small>conduzir</small></div><div><b>03</b><small>registrar</small></div></div><p>Uma visão simples para cada etapa da eleição.</p></div></section>
+
+    <section class="contact-section" id="contato"><div class="contact-container"><div><span class="section-eyebrow">Pronto para começar?</span><h2>Leve mais organização para a próxima eleição.</h2><p>Acesse o painel e descubra uma forma mais simples de preparar, conduzir e registrar as decisões da sua igreja.</p><div class="contact-details"><span><fa-icon [icon]="faShieldAlt"></fa-icon> Processo pensado para lideranças</span><span><fa-icon [icon]="faMobileAlt"></fa-icon> Acesso simples para os membros</span></div></div><div class="contact-form-wrapper"><div class="contact-cta-card"><span>Vota IPB</span><h3>Comece pelo painel.</h3><p>Crie sua primeira eleição e veja o processo funcionando na prática.</p><a routerLink="/auth/login" class="btn btn--primary btn--block">Acessar painel <fa-icon [icon]="faArrowRight"></fa-icon></a></div></div></div></section>
   </main>
-  <footer class="site-footer"
-    ><a class="brand" routerLink="/"
-      ><img src="assets/images/logo.png" alt="" class="brand-mark" /><span>Vota <strong>IPB</strong></span></a
-    ><span>© 2026 Vota IPB. Soluções para eleições eclesiásticas.</span><a href="#hero-title">Voltar ao topo ↑</a></footer
-  >
+  <footer class="site-footer"><a class="brand" routerLink="/"><img src="assets/images/logo.png" alt="" class="brand-mark" /><span>Vota <strong>IPB</strong></span></a><span>© 2026 Vota IPB. Soluções para eleições eclesiásticas.</span><a href="#hero-title">Voltar ao topo ↑</a></footer>
 </div>
