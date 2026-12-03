@@ -1,209 +1,35 @@
 <div class="vota-dashboard-shell">
-  <!-- 1. Hero Welcome Banner -->
-  <div class="vota-hero-card">
-    <div class="hero-content">
-      <div class="hero-badge">
-        <span class="pulse-dot"></span>
-        <span>✦ VotaIPB • Painel ao Vivo da Igreja</span>
-      </div>
-      <h1 class="hero-title">Bem-vindo(a), {{ authService.nome || 'Administrador' }}!</h1>
-      <p class="hero-subtitle">
-        Gerencie votações com transparência, segurança e simplicidade para a sua comunidade.
-      </p>
+  <header class="dashboard-welcome">
+    <div>
+      <span class="dashboard-eyebrow"><span class="eyebrow-dot"></span> Painel da igreja</span>
+      <h1>Olá, {{ authService.nome || 'Administrador' }}.</h1>
+      <p>Acompanhe suas eleições e veja o que precisa de atenção.</p>
     </div>
-    <div class="hero-actions">
-      <button class="btn-launch-primary" (click)="irParaCriarEleicao()">
-        <i-tabler name="plus" class="icon-20"></i-tabler>
-        <span>Criar Eleição</span>
-      </button>
-    </div>
-  </div>
+    <button class="btn-launch-primary" (click)="irParaCriarEleicao()"><i-tabler name="plus" class="icon-20"></i-tabler><span>Criar eleição</span></button>
+  </header>
 
-  <!-- 2. Launchpad de Ações Rápidas (Cards Ilustrados) -->
-  <div class="launchpad-grid">
-    <div class="launch-card launch-card-indigo" (click)="irParaCriarEleicao()">
-      <div class="launch-icon">
-        <i-tabler name="vote" class="icon-32"></i-tabler>
-      </div>
-      <div class="launch-info">
-        <h3>Diretorias & Sociedades</h3>
-        <p>UMP, SAF, UPH, UPA, Mocidade</p>
-      </div>
-      <i-tabler name="arrow-right" class="launch-arrow"></i-tabler>
-    </div>
+  <section class="dashboard-section summary-section" aria-labelledby="summary-title">
+    <div class="section-heading-row"><div><span class="section-kicker">Visão geral</span><h2 id="summary-title">Resumo das eleições</h2></div><button class="text-action" type="button" (click)="irParaListaEleicoes()">Ver todas <i-tabler name="arrow-up-right" class="icon-16"></i-tabler></button></div>
+    <div class="stats-grid">@for (card of kpiCards(); track card.titulo) {<article class="stat-glass-card" [ngClass]="'stat-' + card.cor"><div class="stat-card-icon"><i-tabler [name]="card.icon" class="icon-22"></i-tabler></div><div class="stat-card-details"><div class="stat-value">{{ card.valor }}</div><div class="stat-title">{{ card.titulo }}</div></div></article>}</div>
+  </section>
 
-    <div class="launch-card launch-card-cyan" [routerLink]="['/eleicoes/oficiais/gerenciar']">
-      <div class="launch-icon">
-        <i-tabler name="user-check" class="icon-32"></i-tabler>
-      </div>
-      <div class="launch-info">
-        <h3>Eleições de Oficiais</h3>
-        <p>Presbíteros & Diáconos</p>
-      </div>
-      <i-tabler name="arrow-right" class="launch-arrow"></i-tabler>
-    </div>
-
-    <div class="launch-card launch-card-purple" [routerLink]="['/eleicoes/pastores/gerenciar']">
-      <div class="launch-icon">
-        <i-tabler name="user" class="icon-32"></i-tabler>
-      </div>
-      <div class="launch-info">
-        <h3>Eleição para Pastores</h3>
-        <p>Pastor Titular & Auxiliar</p>
-      </div>
-      <i-tabler name="arrow-right" class="launch-arrow"></i-tabler>
-    </div>
-
-    <div class="launch-card launch-card-amber" (click)="irParaListaEleicoes()">
-      <div class="launch-icon">
-        <i-tabler name="list-details" class="icon-32"></i-tabler>
-      </div>
-      <div class="launch-info">
-        <h3>Ver Todas as Eleições</h3>
-        <p>Histórico & Ativas</p>
-      </div>
-      <i-tabler name="arrow-right" class="launch-arrow"></i-tabler>
-    </div>
-  </div>
-
-  <!-- 3. Cartões de Estatística (KPIs) -->
-  <div class="stats-grid">
-    @for (card of kpiCards(); track card.titulo) {
-      <div class="stat-glass-card" [ngClass]="'stat-' + card.cor">
-        <div class="stat-card-icon">
-          <i-tabler [name]="card.icon" class="icon-28"></i-tabler>
-        </div>
-        <div class="stat-card-details">
-          <div class="stat-value">{{ card.valor }}</div>
-          <div class="stat-title">{{ card.titulo }}</div>
-        </div>
-      </div>
-    }
-  </div>
-
-  <!-- 4. Listas de Votações em Cards Visuais -->
-  <div class="lists-grid">
-    <!-- Coluna 1: Ativas/Agendadas -->
-    <div class="list-glass-card">
-      <div class="list-header">
-        <h2>⚡ Eleições Ativas & Agendadas</h2>
-        <span class="list-badge">{{ eleicoesAtivas().length }}</span>
-      </div>
-      
+  <section class="dashboard-focus-grid" aria-label="Ações e eleições em destaque">
+    <div class="list-glass-card focus-card">
+      <div class="list-header"><div><span class="section-kicker">Acompanhe agora</span><h2>Eleições ativas e agendadas</h2></div><span class="list-badge">{{ eleicoesAtivas().length }}</span></div>
       <div class="table-container">
         <table mat-table [dataSource]="dataSourceAtivas">
-          <ng-container matColumnDef="status">
-            <th mat-header-cell *matHeaderCellDef> Status </th>
-            <td mat-cell *matCellDef="let eleicao">
-              <span class="status-pill" [ngClass]="eleicao.status">
-                <span class="dot"></span>
-                {{ eleicao.status === 'agendada' ? 'Agendada' : 'Em Andamento' }}
-              </span>
-            </td>
-          </ng-container>
-
-          <ng-container matColumnDef="titulo">
-            <th mat-header-cell *matHeaderCellDef> Título </th>
-            <td mat-cell *matCellDef="let eleicao">
-              <div class="d-flex align-items-center gap-2">
-                <strong class="eleicao-title-text">{{eleicao.titulo}}</strong>
-                <span class="tipo-tag" [ngClass]="eleicao.isPastoral ? 'tag-pastores' : (eleicao.isOficial ? 'tag-oficiais' : 'tag-diretoria')">
-                  {{ eleicao.tipoRotulo }}
-                </span>
-              </div>
-            </td>
-          </ng-container>
-
-          <ng-container matColumnDef="acoes">
-            <th mat-header-cell *matHeaderCellDef> </th>
-            <td mat-cell *matCellDef="let eleicao">
-              <div class="d-flex align-items-center gap-1">
-                <button *ngIf="eleicao.status === 'agendada' || eleicao.status === 'aguardando'" class="btn-action-round btn-action-edit me-1" (click)="irParaEditar(eleicao)" title="Editar Eleição">
-                  <i-tabler name="pencil" class="icon-18"></i-tabler>
-                </button>
-                <button class="btn-action-round" (click)="irParaDetalhes(eleicao)" title="Gerenciar Eleição">
-                  <i-tabler name="arrow-right" class="icon-18"></i-tabler>
-                </button>
-              </div>
-            </td>
-          </ng-container>
-
-
-
-          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+          <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>Status</th><td mat-cell *matCellDef="let eleicao"><span class="status-pill" [ngClass]="eleicao.status"><span class="dot"></span>{{ eleicao.status === 'agendada' ? 'Agendada' : 'Em andamento' }}</span></td></ng-container>
+          <ng-container matColumnDef="titulo"><th mat-header-cell *matHeaderCellDef>Eleição</th><td mat-cell *matCellDef="let eleicao"><div class="election-cell"><strong class="eleicao-title-text">{{ eleicao.titulo }}</strong><span class="tipo-tag" [ngClass]="eleicao.isPastoral ? 'tag-pastores' : (eleicao.isOficial ? 'tag-oficiais' : 'tag-diretoria')">{{ eleicao.tipoRotulo }}</span></div></td></ng-container>
+          <ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef></th><td mat-cell *matCellDef="let eleicao"><div class="table-actions"><button *ngIf="eleicao.status === 'agendada' || eleicao.status === 'aguardando'" class="btn-action-round btn-action-edit" (click)="irParaEditar(eleicao)" title="Editar eleição"><i-tabler name="pencil" class="icon-16"></i-tabler></button><button class="btn-action-round" (click)="irParaDetalhes(eleicao)" title="Gerenciar eleição"><i-tabler name="arrow-right" class="icon-16"></i-tabler></button></div></td></ng-container>
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr><tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
         </table>
-
-        <mat-paginator #paginatorAtivas [pageSizeOptions]="[5, 10]" showFirstLastButtons
-          aria-label="Selecionar página de eleições ativas">
-        </mat-paginator>
-
-        @if (eleicoesAtivas().length === 0) {
-          <div class="empty-state-box">
-            <i-tabler name="calendar-off" class="icon-36"></i-tabler>
-            <p>Nenhuma eleição ativa no momento.</p>
-          </div>
-        }
+        <mat-paginator #paginatorAtivas [pageSizeOptions]="[5, 10]" showFirstLastButtons aria-label="Selecionar página de eleições ativas"></mat-paginator>
+        @if (eleicoesAtivas().length === 0) {<div class="empty-state-box"><i-tabler name="calendar-off" class="icon-32"></i-tabler><p>Nenhuma eleição ativa ou agendada.</p><button class="empty-action" (click)="irParaCriarEleicao()">Criar a primeira eleição</button></div>}
       </div>
     </div>
 
-    <!-- Coluna 2: Concluídas -->
-    <div class="list-glass-card">
-      <div class="list-header">
-        <h2>✓ Eleições Concluídas</h2>
-        <span class="list-badge badge-success">{{ eleicoesConcluidas().length }}</span>
-      </div>
+    <aside class="quick-actions-card"><div><span class="section-kicker">Comece por aqui</span><h2>Ações rápidas</h2><p>Escolha o tipo de eleição que deseja organizar.</p></div><button class="quick-action" (click)="irParaCriarEleicao()"><span class="quick-icon quick-icon-blue"><i-tabler name="users" class="icon-20"></i-tabler></span><span><strong>Diretorias e sociedades</strong><small>UMP, SAF, UPH, UPA e outras</small></span><i-tabler name="chevron-right" class="icon-18"></i-tabler></button><button class="quick-action" [routerLink]="['/eleicoes/oficiais/registrar']"><span class="quick-icon quick-icon-teal"><i-tabler name="user-check" class="icon-20"></i-tabler></span><span><strong>Eleições de oficiais</strong><small>Presbíteros e diáconos</small></span><i-tabler name="chevron-right" class="icon-18"></i-tabler></button><button class="quick-action" [routerLink]="['/eleicoes/pastores/registrar']"><span class="quick-icon quick-icon-violet"><i-tabler name="user" class="icon-20"></i-tabler></span><span><strong>Eleição pastoral</strong><small>Pastor titular ou auxiliar</small></span><i-tabler name="chevron-right" class="icon-18"></i-tabler></button></aside>
+  </section>
 
-      <div class="table-container">
-        <table mat-table [dataSource]="dataSourceConcluidas">
-          <ng-container matColumnDef="status">
-            <th mat-header-cell *matHeaderCellDef> Status </th>
-            <td mat-cell *matCellDef="let eleicao">
-              <span class="status-pill finalizada">
-                <span class="dot"></span>
-                Finalizada
-              </span>
-            </td>
-          </ng-container>
-
-          <ng-container matColumnDef="titulo">
-            <th mat-header-cell *matHeaderCellDef> Título </th>
-            <td mat-cell *matCellDef="let eleicao">
-              <div class="d-flex align-items-center gap-2">
-                <strong class="eleicao-title-text">{{eleicao.titulo}}</strong>
-                <span class="tipo-tag" [ngClass]="eleicao.isPastoral ? 'tag-pastores' : (eleicao.isOficial ? 'tag-oficiais' : 'tag-diretoria')">
-                  {{ eleicao.tipoRotulo }}
-                </span>
-              </div>
-            </td>
-          </ng-container>
-
-
-          <ng-container matColumnDef="acoes">
-            <th mat-header-cell *matHeaderCellDef> </th>
-            <td mat-cell *matCellDef="let eleicao">
-              <button class="btn-action-round" (click)="irParaDetalhes(eleicao)">
-                <i-tabler name="eye" class="icon-18"></i-tabler>
-              </button>
-            </td>
-          </ng-container>
-
-
-          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
-        </table>
-
-        <mat-paginator #paginatorConcluidas [pageSizeOptions]="[5, 10]" showFirstLastButtons
-          aria-label="Selecionar página de eleições concluídas">
-        </mat-paginator>
-
-        @if (eleicoesConcluidas().length === 0) {
-          <div class="empty-state-box">
-            <i-tabler name="circle-check" class="icon-36"></i-tabler>
-            <p>Nenhuma eleição concluída ainda.</p>
-          </div>
-        }
-      </div>
-    </div>
-  </div>
+  <section class="list-glass-card completed-card" aria-labelledby="completed-title"><div class="list-header"><div><span class="section-kicker">Histórico</span><h2 id="completed-title">Eleições concluídas</h2></div><span class="list-badge badge-success">{{ eleicoesConcluidas().length }}</span></div><div class="table-container"><table mat-table [dataSource]="dataSourceConcluidas"><ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef>Status</th><td mat-cell *matCellDef="let eleicao"><span class="status-pill finalizada"><span class="dot"></span>Finalizada</span></td></ng-container><ng-container matColumnDef="titulo"><th mat-header-cell *matHeaderCellDef>Eleição</th><td mat-cell *matCellDef="let eleicao"><div class="election-cell"><strong class="eleicao-title-text">{{ eleicao.titulo }}</strong><span class="tipo-tag" [ngClass]="eleicao.isPastoral ? 'tag-pastores' : (eleicao.isOficial ? 'tag-oficiais' : 'tag-diretoria')">{{ eleicao.tipoRotulo }}</span></div></td></ng-container><ng-container matColumnDef="acoes"><th mat-header-cell *matHeaderCellDef></th><td mat-cell *matCellDef="let eleicao"><button class="btn-action-round" (click)="irParaDetalhes(eleicao)" title="Ver eleição"><i-tabler name="eye" class="icon-16"></i-tabler></button></td></ng-container><tr mat-header-row *matHeaderRowDef="displayedColumns"></tr><tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr></table><mat-paginator #paginatorConcluidas [pageSizeOptions]="[5, 10]" showFirstLastButtons aria-label="Selecionar página de eleições concluídas"></mat-paginator>@if (eleicoesConcluidas().length === 0) {<div class="empty-state-box"><i-tabler name="circle-check" class="icon-32"></i-tabler><p>Nenhuma eleição concluída ainda.</p></div>}</div></section>
 </div>
