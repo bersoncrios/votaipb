@@ -2,22 +2,80 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
-              radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 40%),
-              #f8fafc;
+  background: #f5f8fc;
+  overflow-x: hidden;
+}
+
+.vota-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 900;
+  display: flex;
+  width: 248px;
+  flex-direction: column;
+  padding: 22px 14px 18px;
+  border-right: 1px solid #dce7f1;
+  background: #fff;
+  box-shadow: 8px 0 24px rgba(16, 42, 76, 0.04);
+}
+
+.vota-sidebar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 10px 28px;
+  color: #102a4c;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+
+  img { width: 36px; height: 36px; object-fit: contain; }
+  strong { font-weight: 800; }
+}
+
+.vota-sidebar-heading {
+  padding: 0 12px 9px;
+  color: #8aa0b7;
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.vota-sidebar app-vertical-menu {
+  display: block;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
 }
 
 .vota-main-content {
   flex: 1;
-  padding: 100px 28px 48px;
-  max-width: 1400px;
-  width: 100%;
-  margin: 0 auto;
+  padding: 40px 40px 56px;
+  width: calc(100% - 248px);
+  margin: 0 0 0 248px;
   box-sizing: border-box;
 
   @media (max-width: 768px) {
-    padding: 88px 16px 32px;
+    padding: 80px 16px calc(96px + env(safe-area-inset-bottom));
   }
+}
+
+@media (max-width: 1024px) {
+  .vota-sidebar { display: none; }
+  .vota-app-shell { background: #f5f8fc; }
+  .vota-page-wrapper > * { display: block; }
+  .vota-main-content {
+    width: 100%;
+    margin-left: 0;
+    max-width: 100%;
+    padding: 24px 20px calc(96px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (min-width: 1025px) and (max-width: 1280px) {
+  .vota-main-content { padding-inline: 28px; }
 }
 
 .vota-page-wrapper {

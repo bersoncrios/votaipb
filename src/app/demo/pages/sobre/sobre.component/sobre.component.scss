@@ -215,3 +215,20 @@
     }
   }
 }
+
+/* Guide refresh aligned with the Vota IPB visual system */
+.vota-sobre-shell { max-width: 1280px; padding: 1rem 0 2.5rem; }
+.sobre-hero-card { border-radius: 18px; border-color: rgba(157, 206, 255, 0.18); background: linear-gradient(135deg, #0b1f3a, #245b82); box-shadow: 0 18px 40px rgba(16, 42, 76, 0.14); }
+.sobre-hero-card h1 { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+.disclaimer-card { border: 1px solid #ead9a6; border-radius: 14px; background: #fff9e8; box-shadow: none; backdrop-filter: none; }
+.steps-grid { gap: 1rem; }
+.step-card { border: 1px solid #e0e9f2; border-radius: 16px; background: #fff; box-shadow: 0 8px 22px rgba(16, 42, 76, 0.06); backdrop-filter: none; }
+.step-card:hover { box-shadow: 0 14px 28px rgba(16, 42, 76, 0.1); }
+.step-card .step-header h2 { color: #102a4c; font-size: 1.2rem; }
+.step-card .step-badge { border-radius: 8px; background: #102a4c; box-shadow: none; }
+.step-card .step-badge.step-badge-blue { background: #2563a6; box-shadow: none; }
+.step-card .step-badge.step-badge-emerald { background: #2f8f5b; box-shadow: none; }
+.step-card .step-action .btn-step-action { border-radius: 9px; background: #102a4c; box-shadow: none; }
+.step-card .step-action .btn-step-action.btn-blue { background: #2563a6; box-shadow: none; }
+.step-card .step-action .btn-step-action.btn-emerald { background: #2f8f5b; box-shadow: none; }
+@media (max-width: 700px) { .vota-sobre-shell { padding: 0.5rem 0 2rem; } .sobre-hero-card { padding: 1.5rem; border-radius: 14px; } .disclaimer-card, .step-card { border-radius: 14px; padding: 1.25rem; } .steps-grid { grid-template-columns: 1fr; } }

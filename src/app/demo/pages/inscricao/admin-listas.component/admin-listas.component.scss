@@ -269,3 +269,18 @@
     font-weight: 500;
   }
 }
+
+/* Enrollment administration visual refresh */
+.admin-container { max-width: 1280px; padding: 1rem 0 2.5rem; }
+.page-header h1 { color: #102a4c; font-size: clamp(1.55rem, 2.4vw, 2rem); letter-spacing: -0.04em; }
+.btn-primary { min-height: 42px; padding: 0.65rem 1rem; border-radius: 9px; background: #2563a6; box-shadow: 0 6px 14px rgba(37, 99, 166, 0.18); }
+.new-list-form { border: 1px solid #e0e9f2; border-radius: 16px; background: #fff; box-shadow: 0 10px 26px rgba(16, 42, 76, 0.07); backdrop-filter: none; }
+.new-list-form h3 { color: #102a4c; }
+.new-list-form input { border-color: #d5e0eb; border-radius: 10px; background: #fff; }
+.new-list-form input:focus { border-color: #2563a6; box-shadow: 0 0 0 4px rgba(37, 99, 166, 0.14); }
+.new-list-form .btn-submit { border-radius: 9px; background: #2f8f5b; box-shadow: none; }
+.lista-card { border: 1px solid #e0e9f2; border-radius: 16px; background: #fff; box-shadow: 0 8px 22px rgba(16, 42, 76, 0.06); backdrop-filter: none; }
+.lista-card:hover { border-color: #b7cce2; box-shadow: 0 14px 28px rgba(16, 42, 76, 0.1); }
+.lista-card .inscritos-count { color: #2563a6; }
+.lista-card .card-actions .btn-icon:hover { background: #2563a6; border-color: #2563a6; }
+@media (max-width: 700px) { .admin-container { padding: 0.5rem 0 2rem; } .page-header { align-items: flex-start; } .page-header .btn-primary { width: 100%; justify-content: center; } .listas-grid { grid-template-columns: 1fr; } }

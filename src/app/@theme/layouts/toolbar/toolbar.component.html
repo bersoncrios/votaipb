@@ -8,36 +8,35 @@
       </span>
     </a>
 
-    <nav class="vota-nav-pills">
-      <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-pill">
-        <i class="ti ti-layout-grid"></i> <span>Dashboard</span>
-      </a>
-      <a routerLink="/eleicoes/lista" routerLinkActive="active" class="nav-pill">
-        <i class="ti ti-vote"></i> <span>Eleições</span>
-      </a>
-      <a routerLink="/eleicoes/oficiais/gerenciar" routerLinkActive="active" class="nav-pill">
-        <i class="ti ti-user-check"></i> <span>Oficiais</span>
-      </a>
-      <a routerLink="/eleicoes/pastores/gerenciar" routerLinkActive="active" class="nav-pill">
-        <i class="ti ti-user"></i> <span>Pastores</span>
-      </a>
-
-      <a routerLink="/inscricoes/lista" routerLinkActive="active" class="nav-pill">
-        <i class="ti ti-forms"></i> <span>Inscrições</span>
-      </a>
-      <a routerLink="/sobre" routerLinkActive="active" class="nav-pill">
-        <i class="ti ti-info-circle"></i> <span>Sobre</span>
-      </a>
-      @if (authService.role === 'admin') {
-        <a routerLink="/mensagens" routerLinkActive="active" class="nav-pill admin-pill">
-          <i class="ti ti-mail"></i> <span>Mensagens</span>
-        </a>
-      }
-    </nav>
-
     <div class="vota-header-right">
       <app-nav-right></app-nav-right>
     </div>
   </div>
 </header>
+
+<nav class="vota-nav-pills" aria-label="Navegação principal">
+  <a routerLink="/dashboard" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-pill">
+    <i class="ti ti-layout-grid"></i> <span>Dashboard</span>
+  </a>
+  <a routerLink="/eleicoes/lista" routerLinkActive="active" class="nav-pill">
+    <i class="ti ti-adjustments-check"></i> <span>Eleições</span>
+  </a>
+  <a routerLink="/eleicoes/oficiais/gerenciar" routerLinkActive="active" class="nav-pill">
+    <i class="ti ti-user-check"></i> <span>Oficiais</span>
+  </a>
+  <a routerLink="/eleicoes/pastores/gerenciar" routerLinkActive="active" class="nav-pill">
+    <i class="ti ti-user"></i> <span>Pastores</span>
+  </a>
+  <a routerLink="/inscricoes/lista" routerLinkActive="active" class="nav-pill">
+    <i class="ti ti-forms"></i> <span>Inscrições</span>
+  </a>
+  <a routerLink="/sobre" routerLinkActive="active" class="nav-pill">
+    <i class="ti ti-info-circle"></i> <span>Sobre</span>
+  </a>
+  @if (authService.role === 'admin') {
+    <a routerLink="/mensagens" routerLinkActive="active" class="nav-pill admin-pill">
+      <i class="ti ti-mail"></i> <span>Mensagens</span>
+    </a>
+  }
+</nav>
 

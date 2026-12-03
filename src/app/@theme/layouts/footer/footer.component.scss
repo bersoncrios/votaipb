@@ -4,7 +4,11 @@
 
 .theme-footer {
   position: relative;
-  padding: 15px 0;
+  padding: 18px 0;
+  color: #64748b;
+  border-top: 1px solid #e5edf5;
+  background: rgba(255, 255, 255, 0.72);
+  margin-left: 248px;
   a {
     color: var(--accent-900);
     &:hover {
@@ -70,6 +74,11 @@
       }
     }
   }
+}
+
+@media (max-width: 1024px) {
+  .theme-footer { margin-left: 0; }
+  .theme-footer { display: none; }
 }
 
 // ============================

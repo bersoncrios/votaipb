@@ -411,3 +411,32 @@ mat-tab-group {
   border: 1px dashed rgba(203, 213, 225, 0.8);
   border-radius: 16px;
 }
+
+/* Wizard refresh aligned with the Vota IPB visual system */
+:host { display: block; padding: 1rem 0 2.5rem; color: #172235; }
+:host ::ng-deep {
+  app-card .mat-mdc-card { border: 1px solid #e0e9f2; border-radius: 16px; background: #fff; box-shadow: 0 10px 28px rgba(16, 42, 76, 0.07); }
+  .mat-horizontal-stepper-header-container { margin: 0.75rem 1rem 0; padding: 0.45rem; border: 1px solid #e0e9f2; border-radius: 12px; background: #f8fafc; }
+  .mat-step-icon-selected { background: #102a4c; }
+  .mat-step-label-selected { color: #102a4c; font-weight: 700; }
+  .mat-horizontal-content-container { padding: 1.5rem 1.25rem 0; }
+  .mat-mdc-form-field { --mdc-outlined-text-field-outline-color: #d5e0eb; --mdc-outlined-text-field-focus-outline-color: #2563a6; }
+}
+.step-section-title { color: #102a4c; letter-spacing: -0.025em; }
+.membro-card-glass, .candidato-card-glass { border-color: #e0e9f2; border-radius: 12px; background: #fff; box-shadow: 0 5px 14px rgba(16, 42, 76, 0.05); backdrop-filter: none; }
+.membro-card-glass .membro-avatar, .candidato-card-glass .candidato-avatar { background: #2563a6; box-shadow: none; }
+.cargo-config-card { border-color: #e0e9f2; border-radius: 12px; background: #f8fafc; box-shadow: none; backdrop-filter: none; }
+.btn-step-next, .btn-add-membro-pill, .btn-add-pastor-pill { border-radius: 9px !important; background: #2563a6 !important; box-shadow: none !important; }
+.btn-step-prev, .add-cargo-button, .import-button { border-radius: 9px !important; }
+.step-nav-footer { border-top: 1px solid #e6edf4; padding-top: 1rem; }
+@media (max-width: 700px) {
+  :host { padding: 0.5rem 0 2rem; }
+  :host ::ng-deep .mat-horizontal-stepper-header-container { overflow-x: auto; }
+  :host ::ng-deep .mat-horizontal-stepper-header { min-width: 130px; }
+  :host ::ng-deep .mat-horizontal-content-container { padding-inline: 0.5rem; }
+  .step-nav-footer { flex-direction: column-reverse; }
+  .step-nav-footer button { width: 100%; }
+  .cargo-header-row, .cargos-header-actions { flex-direction: column; align-items: stretch; }
+  .cargo-header-row > *, .cargos-header-actions > * { width: 100% !important; }
+  .add-membro-form button, .btn-add-membro-pill, .btn-add-pastor-pill { width: 100%; }
+}

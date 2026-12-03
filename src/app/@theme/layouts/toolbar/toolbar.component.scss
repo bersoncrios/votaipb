@@ -4,12 +4,12 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  height: 72px;
-  background: rgba(255, 255, 255, 0.75);
-  backdrop-filter: blur(24px) saturate(190%);
+  height: 76px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px) saturate(150%);
   -webkit-backdrop-filter: blur(24px) saturate(190%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.5);
-  box-shadow: 0 4px 20px rgba(31, 38, 135, 0.05);
+  box-shadow: 0 8px 24px rgba(16, 42, 76, 0.06);
 
   .vota-header-container {
     max-width: 1400px;
@@ -18,14 +18,28 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 24px;
+    padding: 0 32px;
   }
+}
+
+@media (min-width: 1025px) {
+  .vota-header-nav {
+    left: 248px;
+  }
+
+  .vota-header-container {
+    max-width: none !important;
+    justify-content: flex-end !important;
+  }
+
+  .vota-logo-brand,
+  .vota-nav-pills { display: none; }
 }
 
 .vota-logo-brand {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   text-decoration: none;
   transition: transform 0.25s ease;
 
@@ -34,18 +48,18 @@
   }
 
   .vota-logo-img {
-    height: 44px;
-    filter: drop-shadow(0 4px 10px rgba(99, 102, 241, 0.2));
+    height: 40px;
+    filter: drop-shadow(0 4px 10px rgba(16, 42, 76, 0.16));
   }
 
   .vota-brand-text {
     font-size: 1.35rem;
     font-weight: 800;
-    color: #0f172a;
+    color: #102a4c;
     letter-spacing: -0.03em;
 
     .highlight {
-      color: #4f46e5;
+      color: #2563a6;
     }
   }
 }
@@ -53,18 +67,18 @@
 .vota-nav-pills {
   display: flex;
   align-items: center;
-  gap: 6px;
-  background: rgba(241, 245, 249, 0.7);
-  padding: 6px;
-  border-radius: 50px;
-  border: 1px solid rgba(226, 232, 240, 0.8);
-  backdrop-filter: blur(12px);
+  gap: 3px;
+  background: #f3f6fa;
+  padding: 4px;
+  border-radius: 12px;
+  border: 1px solid #e2eaf2;
 
   .nav-pill {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 8px 18px;
+    padding: 9px 14px;
+    border-radius: 9px;
     border-radius: 50px;
     font-size: 0.9rem;
     font-weight: 600;
@@ -77,14 +91,14 @@
     }
 
     &:hover {
-      color: #4f46e5;
-      background: rgba(255, 255, 255, 0.8);
+      color: #174a7c;
+      background: #fff;
     }
 
     &.active {
-      background: linear-gradient(135deg, #4f46e5 0%, #3b82f6 100%);
+      background: #102a4c;
       color: #ffffff;
-      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+      box-shadow: 0 4px 12px rgba(16, 42, 76, 0.22);
 
       i {
         color: #ffffff;
@@ -102,13 +116,13 @@
 @media (max-width: 920px) {
   .vota-nav-pills {
     position: fixed;
-    bottom: 16px;
+    bottom: 14px;
     left: 50%;
     transform: translateX(-50%);
     z-index: 1050;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-    background: rgba(255, 255, 255, 0.9);
-    border: 1px solid rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid #dbe5ef;
 
     .nav-pill span {
       display: none;
@@ -117,6 +131,113 @@
     .nav-pill {
       padding: 10px 14px;
     }
+  }
+}
+
+/* Mobile/tablet app shell */
+@media (max-width: 1024px) {
+  .vota-header-nav {
+    left: 0;
+    height: 64px;
+
+    .vota-header-container {
+      padding: 0 16px;
+    }
+  }
+
+  .vota-logo-brand {
+    gap: 8px;
+
+    .vota-logo-img { height: 34px; }
+    .vota-brand-text { font-size: 1.05rem; }
+    .beta-badge { display: none; }
+  }
+
+  .vota-nav-pills {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1050;
+    display: flex;
+    width: 100%;
+    justify-content: space-around;
+    overflow: hidden;
+    gap: 0;
+    padding: 7px 6px calc(7px + env(safe-area-inset-bottom));
+    transform: none;
+    border: 0;
+    border-top: 1px solid #dbe5ef;
+    border-radius: 0;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 -8px 24px rgba(16, 42, 76, 0.1);
+    backdrop-filter: blur(16px);
+
+    .nav-pill {
+      min-width: 0;
+      flex: 1 1 0;
+      min-height: 44px;
+      flex-direction: column;
+      gap: 3px;
+      padding: 6px 3px;
+      border-radius: 8px;
+      font-size: clamp(0.5rem, 1.9vw, 0.62rem);
+      line-height: 1.1;
+      text-align: center;
+
+      span {
+        display: block;
+        max-width: 100%;
+        overflow: visible;
+        line-height: 1.05;
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      i { font-size: clamp(0.95rem, 4vw, 1.15rem); }
+      &.active { background: #eaf2ff; color: #102a4c; box-shadow: none; }
+      &.active i { color: #2563a6; }
+    }
+  }
+
+  .vota-header-right { gap: 4px; }
+}
+
+/* Final responsive cascade: one navigation model per breakpoint */
+@media (min-width: 1025px) {
+  .vota-header-nav,
+  .vota-nav-pills { display: none !important; }
+}
+
+@media (max-width: 1024px) {
+  .vota-header-nav { left: 0 !important; }
+  .vota-logo-brand { display: flex !important; }
+  .vota-nav-pills { display: flex !important; }
+  .vota-header-container { justify-content: space-between !important; }
+
+  /* On small screens the navigation is the bottom app bar; the desktop
+     header must not reserve space or remain visible above the page. */
+  .vota-header-nav {
+    height: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    pointer-events: none;
+  }
+  .vota-header-container { height: 0 !important; padding: 0 !important; }
+  .vota-logo-brand,
+  .vota-header-right { display: none !important; }
+  .vota-nav-pills {
+    position: fixed !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    z-index: 2000 !important;
+    display: flex !important;
+    width: 100% !important;
+    height: auto !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    pointer-events: auto;
   }
 }
 

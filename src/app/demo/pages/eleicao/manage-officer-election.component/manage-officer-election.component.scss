@@ -51,6 +51,33 @@
   }
 }
 
+/* Control room refresh */
+.manage-container { max-width: 1280px; padding: 1rem 0 2.5rem; }
+.control-hero-card { border: 1px solid rgba(157, 206, 255, 0.18); border-radius: 18px; background: linear-gradient(135deg, #0b1f3a 0%, #153e68 68%, #245b82 100%); box-shadow: 0 18px 40px rgba(16, 42, 76, 0.16); }
+.hero-top-row h1 { color: #fff; font-size: clamp(1.55rem, 2.8vw, 2.2rem); letter-spacing: -0.045em; }
+.hero-top-row .hero-badge { border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: #dbeafe; }
+.hero-actions-bar .btn-hero { min-height: 42px; padding: 0.65rem 1rem; border-radius: 9px; font-size: 0.82rem; }
+.hero-actions-bar .btn-hero-primary { background: #fff; color: #102a4c; box-shadow: none; }
+.hero-actions-bar .btn-hero-secondary { background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.22); color: #fff; }
+.hero-actions-bar .btn-hero-qr, .hero-actions-bar .btn-hero-pdf { background: #5b6fa8; box-shadow: none; }
+.live-voting-banner { border-radius: 12px; background: rgba(255, 255, 255, 0.1); border-color: rgba(255, 255, 255, 0.2); }
+.section-title-bar h2 { color: #102a4c; font-size: 1.35rem; }
+.section-title-bar p { color: #65748b; }
+.cargo-card { border: 1px solid #e0e9f2; border-radius: 16px; background: #fff; box-shadow: 0 8px 22px rgba(16, 42, 76, 0.06); backdrop-filter: none; }
+.cargo-card .cargo-card-header { border-color: #e6edf4; }
+.cargo-card .cargo-card-header h3 { color: #102a4c; font-size: 1.25rem; }
+.cargo-card .cargo-body-state { border-radius: 12px; }
+.contagem-votacao-grid .contagem-card { border-color: #dce7f1; border-radius: 10px; background: #f8fafc; }
+.qr-modal-box { border-radius: 18px; }
+@media (max-width: 700px) {
+  .manage-container { padding: 0.5rem 0 2rem; }
+  .control-hero-card { padding: 1.25rem; }
+  .hero-actions-bar { flex-direction: column; }
+  .hero-actions-bar .btn-hero { width: 100%; justify-content: center; }
+  .cargo-card { padding: 1rem; }
+  .cargo-card .cargo-card-header { align-items: flex-start; flex-direction: column; }
+}
+
 .hero-status-pill {
   display: inline-flex;
   align-items: center;
@@ -780,3 +807,25 @@
     }
   }
 }
+
+/* End-of-file visual overrides */
+.manage-container { max-width: 1280px; padding: 1rem 0 2.5rem; }
+.control-hero-card { border-radius: 18px; background: linear-gradient(135deg, #0b1f3a 0%, #153e68 68%, #245b82 100%); box-shadow: 0 18px 40px rgba(16, 42, 76, 0.16); }
+.hero-top-row h1 { color: #fff; font-size: clamp(1.55rem, 2.8vw, 2.2rem); }
+.hero-actions-bar .btn-hero { min-height: 42px; padding: 0.65rem 1rem; border-radius: 9px; }
+.hero-actions-bar .btn-hero-primary { background: #fff; color: #102a4c; box-shadow: none; }
+.hero-actions-bar .btn-hero-qr, .hero-actions-bar .btn-hero-pdf { background: #5b6fa8; box-shadow: none; }
+.cargo-card { border: 1px solid #e0e9f2; border-radius: 16px; background: #fff; box-shadow: 0 8px 22px rgba(16, 42, 76, 0.06); backdrop-filter: none; }
+@media (max-width: 700px) { .control-hero-card { padding: 1.25rem; } .hero-actions-bar { flex-direction: column; } .hero-actions-bar .btn-hero { width: 100%; justify-content: center; } .cargo-card { padding: 1rem; } }
+
+/* Final control-room cascade */
+.manage-container { max-width: 1280px; padding: 1rem 0 2.5rem; }
+.control-hero-card { border-radius: 18px; background: linear-gradient(135deg, #0b1f3a 0%, #153e68 68%, #245b82 100%); box-shadow: 0 18px 40px rgba(16, 42, 76, 0.16); }
+.hero-top-row h1 { color: #fff; font-size: clamp(1.55rem, 2.8vw, 2.2rem); }
+.hero-actions-bar .btn-hero { min-height: 42px; padding: 0.65rem 1rem; border-radius: 9px; }
+.hero-actions-bar .btn-hero-primary { background: #fff; color: #102a4c; box-shadow: none; }
+.hero-actions-bar .btn-hero-qr, .hero-actions-bar .btn-hero-pdf { background: #5b6fa8; box-shadow: none; }
+.cargo-card { border: 1px solid #e0e9f2; border-radius: 16px; background: #fff; box-shadow: 0 8px 22px rgba(16, 42, 76, 0.06); backdrop-filter: none; }
+.cargo-card .cargo-card-header { border-color: #e6edf4; }
+.contagem-votacao-grid .contagem-card { border-radius: 10px; background: #f8fafc; }
+@media (max-width: 700px) { .control-hero-card { padding: 1.25rem; } .hero-actions-bar { flex-direction: column; } .hero-actions-bar .btn-hero { width: 100%; justify-content: center; } .cargo-card { padding: 1rem; } .cargo-card .cargo-card-header { align-items: flex-start; flex-direction: column; } }

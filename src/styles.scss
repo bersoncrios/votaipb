@@ -40,18 +40,18 @@
   --glass-bg-dark: rgba(15, 23, 42, 0.75);
   --glass-border-light: rgba(255, 255, 255, 0.35);
   --glass-border-subtle: rgba(255, 255, 255, 0.2);
-  --glass-shadow: 0 10px 30px 0 rgba(31, 38, 135, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
-  --glass-shadow-hover: 0 18px 40px 0 rgba(31, 38, 135, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+  --glass-shadow: 0 10px 30px 0 rgba(16, 42, 76, 0.07), inset 0 0 0 1px rgba(255, 255, 255, 0.3);
+  --glass-shadow-hover: 0 18px 40px 0 rgba(16, 42, 76, 0.12), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
   --glass-blur: blur(20px) saturate(180%);
   --glass-radius: 20px;
   --glass-radius-lg: 28px;
   
-  --primary-glow: linear-gradient(135deg, rgba(59, 130, 246, 0.9), rgba(99, 102, 241, 0.95));
-  --accent-glow: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(59, 130, 246, 0.95));
+  --primary-glow: linear-gradient(135deg, #102a4c, #2563a6);
+  --accent-glow: linear-gradient(135deg, #2f8f5b, #2563a6);
 }
 
 body {
-  background: radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+  background: radial-gradient(circle at 10% 20%, rgba(37, 99, 166, 0.08) 0%, transparent 40%),
               radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.08) 0%, transparent 45%),
               radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.05) 0%, transparent 50%),
               #f8fafc !important;
@@ -137,8 +137,8 @@ input.form-control, textarea.form-control, .glass-input {
 
   &:focus {
     background: rgba(255, 255, 255, 0.9) !important;
-    border-color: #6366f1 !important;
-    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18) !important;
+    border-color: #2563a6 !important;
+    box-shadow: 0 0 0 4px rgba(37, 99, 166, 0.16) !important;
     outline: none !important;
   }
 }
@@ -233,5 +233,115 @@ input.form-control, textarea.form-control, .glass-input {
   100% {
     transform: scale(0.95);
     box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+  }
+}
+
+/* Responsive guardrails shared by every feature screen. These rules only
+   constrain presentation containers; data tables keep their own intentional
+   local overflow behavior. */
+@media (max-width: 1024px) {
+  .vota-app-shell,
+  .vota-app-shell .vota-main-content,
+  .vota-app-shell .vota-page-wrapper,
+  .vota-app-shell .vota-page-wrapper > * {
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .vota-app-shell .list-container,
+  .vota-app-shell .manage-container,
+  .vota-app-shell .admin-container,
+  .vota-app-shell .inbox-container,
+  .vota-app-shell .vota-sobre-shell,
+  .vota-app-shell .eleicao-wizard-container {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  .vota-app-shell .eleicoes-grid,
+  .vota-app-shell .listas-grid,
+  .vota-app-shell .steps-grid,
+  .vota-app-shell .membros-glass-grid,
+  .vota-app-shell .candidatos-glass-grid {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .vota-app-shell .list-header,
+  .vota-app-shell .page-header,
+  .vota-app-shell .hero-top-row,
+  .vota-app-shell .actions-header-group,
+  .vota-app-shell .cargos-header-actions {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .vota-app-shell .list-header > *,
+  .vota-app-shell .page-header > *,
+  .vota-app-shell .hero-top-row > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .votacao-container,
+  .votacao-publica-container,
+  .card-inscricao,
+  .auth-form-card {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+/* Authenticated surface palette bridge: keeps legacy feature states inside the
+   current Vota IPB navy/blue/green language without changing their behavior. */
+.vota-app-shell {
+  .empty-icon-circle {
+    background: #eaf2ff !important;
+    color: #2563a6 !important;
+  }
+
+  .tag-pastores {
+    background: #eef2ff !important;
+    color: #5b6fa8 !important;
+    border-color: #d7def5 !important;
+  }
+
+  .tag-oficiais {
+    background: #e8f7f8 !important;
+    color: #2f8f9d !important;
+    border-color: #c9e9eb !important;
+  }
+
+  .tag-diretoria {
+    background: #eaf2ff !important;
+    color: #2563a6 !important;
+    border-color: #cfe0f4 !important;
+  }
+
+  .qr-link-text { color: #2563a6 !important; }
+
+  .qr-btn-download {
+    background: linear-gradient(135deg, #102a4c, #2563a6) !important;
+    box-shadow: 0 6px 16px rgba(16, 42, 76, 0.2) !important;
+  }
+
+  .qr-btn-copy:hover {
+    background: #eaf2ff !important;
+    border-color: #b7cce2 !important;
+    color: #102a4c !important;
+  }
+
+  .btn-hero-qr,
+  .btn-hero-pdf {
+    background: #5b6fa8 !important;
+    box-shadow: none !important;
   }
 }

@@ -273,3 +273,22 @@
     button { flex: 1; }
   }
 }
+
+/* Voter experience refresh */
+:host { background: #f5f8fc; }
+.votacao-container { max-width: 820px; border: 1px solid #e0e9f2; border-radius: 18px; background: #fff; box-shadow: 0 18px 44px rgba(16, 42, 76, 0.1); backdrop-filter: none; }
+.wizard-step { padding: clamp(2rem, 6vw, 3.5rem) clamp(1rem, 6vw, 2.5rem); }
+.wizard-step .step-title { color: #102a4c; font-size: clamp(1.45rem, 4vw, 1.85rem); }
+.wizard-step .step-description { color: #65748b; font-size: 1rem; }
+.wizard-step .step-description strong { color: #2563a6; }
+.form-input { border-color: #d5e0eb; border-radius: 10px; background: #fff; backdrop-filter: none; }
+.form-input:focus { border-color: #2563a6; box-shadow: 0 0 0 4px rgba(37, 99, 166, 0.14); }
+.btn { min-height: 46px; border-radius: 9px; text-transform: none; letter-spacing: 0; }
+.btn-primary { background: #2563a6; box-shadow: 0 6px 14px rgba(37, 99, 166, 0.2); }
+.btn-success { background: #2f8f5b; box-shadow: 0 6px 14px rgba(47, 143, 91, 0.2); }
+.step-votacao .candidato-btn { border: 1px solid #d5e0eb; border-radius: 12px; background: #fff; backdrop-filter: none; }
+.step-votacao .candidato-btn:hover { border-color: #2563a6; box-shadow: 0 8px 18px rgba(37, 99, 166, 0.12); }
+.step-votacao .candidato-btn.selected { border-color: #2563a6; background: #edf5fc; box-shadow: 0 0 0 3px rgba(37, 99, 166, 0.14); }
+.votos-especiais-bar .btn-voto-especial { border-radius: 9px; }
+.step-confirmacao .voto-selecionado-card { border-color: #b7cce2; border-radius: 14px; background: #edf5fc; backdrop-filter: none; box-shadow: none; }
+@media (max-width: 560px) { :host { padding: 1rem 0.5rem; } .votacao-container { border-radius: 14px; } .step-confirmacao .botoes-confirmacao { flex-direction: column; } .step-confirmacao .botoes-confirmacao button { width: 100%; } }

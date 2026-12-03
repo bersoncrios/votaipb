@@ -14,7 +14,7 @@ import { Navigation } from 'src/app/@theme/types/navigation';
 
 @Component({
   selector: 'app-admin',
-  imports: [FooterComponent, SharedModule, RouterModule, NavBarComponent],
+  imports: [FooterComponent, SharedModule, RouterModule, NavBarComponent, VerticalMenuComponent],
   templateUrl: './admin.component.html',
   styleUrls: ['./admin.component.scss']
 })

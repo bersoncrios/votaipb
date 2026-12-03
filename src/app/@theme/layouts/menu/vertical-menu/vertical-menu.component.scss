@@ -48,3 +48,57 @@
   // height: 40px;
   // border-radius: 50%;
 }
+
+/* Sidebar visual system */
+:host {
+  display: block;
+  height: 100%;
+  color: #172235;
+}
+
+:host ::ng-deep {
+  ng-scrollbar { height: 100% !important; }
+
+  .user-card {
+    margin: 0 0 18px;
+    border: 1px solid #e0e9f2 !important;
+    border-radius: 12px !important;
+    background: #f8fafc !important;
+    box-shadow: none !important;
+
+    .mat-mdc-card-content { padding: 12px !important; }
+    .user-details h6 { margin: 0; color: #172235; font-size: 0.8rem; font-weight: 700; }
+    .user-setting a { color: #8aa0b7; }
+  }
+
+  .user-initials-avatar,
+  .user-photo-avatar { width: 34px; height: 34px; margin-right: 10px; }
+  .user-initials-avatar { background: #dfeee4; color: #236149; font-size: 0.78rem; }
+  .user-photo-avatar { border: 2px solid #d4e7da; }
+
+  .navbar-content { padding: 0 2px; }
+  .coded-inner-navbar { margin: 0; padding: 0; list-style: none; }
+  .coded-menu-caption { margin: 18px 10px 6px; list-style: none; }
+  .coded-menu-caption label { color: #9aabbd; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+
+  .coded-inner-navbar > li.nav-item { margin: 3px 0; list-style: none; }
+  .coded-inner-navbar .nav-link {
+    display: flex;
+    align-items: center;
+    min-height: 40px;
+    gap: 11px;
+    padding: 8px 11px;
+    border-radius: 9px;
+    color: #5f7186;
+    font-size: 0.79rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.18s ease, color 0.18s ease;
+  }
+  .coded-inner-navbar .nav-link:hover { color: #102a4c; background: #f3f7fb; }
+  .coded-inner-navbar .nav-link:focus-visible { outline: 3px solid rgba(37, 99, 166, 0.28); outline-offset: 2px; }
+  .coded-inner-navbar li.active > .nav-link { color: #102a4c; background: #eaf2ff; }
+  .coded-inner-navbar li.active > .nav-link .coded-micon { color: #2563a6; }
+  .coded-micon { display: inline-grid; place-items: center; width: 20px; color: #8aa0b7; font-size: 1.08rem; }
+  .coded-mtext { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+}

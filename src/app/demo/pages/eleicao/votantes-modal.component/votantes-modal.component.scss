@@ -468,3 +468,27 @@
   from { opacity: 0; transform: translateY(20px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+/* Modal refresh */
+.modal-card { max-width: 760px; border: 1px solid #e0e9f2; border-radius: 18px; background: #fff; box-shadow: 0 24px 60px rgba(16, 42, 76, 0.2); backdrop-filter: none; }
+.modal-header { background: #f8fafc; }
+.modal-header .modal-badge { border-radius: 8px; background: #eaf2ff; color: #2563a6; }
+.modal-header h2 { color: #102a4c; }
+.modal-tabs .tab-btn.active { color: #2563a6; }
+.modal-controls .search-box .search-input:focus { border-color: #2563a6; box-shadow: 0 0 0 3px rgba(37, 99, 166, 0.14); }
+.modal-controls .btn-copy-list { border-color: #b7cce2; background: #eaf2ff; color: #2563a6; }
+.modal-controls .btn-copy-list:hover { background: #2563a6; border-color: #2563a6; }
+@media (max-width: 600px) {
+  .modal-backdrop { align-items: flex-end; padding: 0; }
+  .modal-card { max-height: 94vh; border-radius: 18px 18px 0 0; }
+  .modal-header, .modal-summary, .modal-controls, .modal-list-body, .modal-footer { padding-inline: 1rem; }
+  .modal-summary .summary-grid { gap: 0.5rem; }
+  .modal-summary .summary-card { padding: 0.7rem; }
+  .modal-summary .card-label { font-size: 0.64rem; }
+  .modal-summary .card-val { font-size: 1.2rem; }
+  .modal-tabs { padding-inline: 0.5rem; overflow-x: auto; }
+  .modal-tabs .tab-btn { flex: 1 0 auto; justify-content: center; padding-inline: 0.7rem; }
+  .modal-controls .search-box { min-width: 100%; }
+  .modal-controls .btn-copy-list { width: 100%; justify-content: center; }
+  .voters-table { min-width: 560px; }
+}

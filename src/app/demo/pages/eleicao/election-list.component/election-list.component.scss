@@ -416,3 +416,94 @@
     padding: 0.5rem 1rem;
   }
 }
+
+/* Shared Vota IPB list language */
+:host {
+  .list-container {
+    max-width: 1280px;
+    padding: 1rem 0 2rem;
+
+    .list-header h1 {
+      color: #102a4c;
+      font-size: clamp(1.55rem, 2.4vw, 2rem);
+      letter-spacing: -0.04em;
+    }
+
+    .actions-header-group .btn-criar-nova,
+    .btn-criar-nova {
+      min-height: 42px;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      background: #2563a6;
+      box-shadow: 0 6px 14px rgba(37, 99, 166, 0.18);
+      font-size: 0.8rem;
+
+      &.btn-oficiais { background: #2f8f9d; }
+      &.btn-pastores { background: #5b6fa8; }
+    }
+
+    .admin-view-banner {
+      padding: 1rem 1.15rem;
+      border: 1px solid #d6e3f0;
+      border-radius: 14px;
+      background: #edf5fc;
+      box-shadow: none;
+
+      .admin-badge-tag { border-radius: 8px; background: #102a4c; box-shadow: none; }
+      .filtro-visao-group { border-radius: 9px; }
+      .filtro-visao-group .btn-filtro { border-radius: 7px; }
+      .filtro-visao-group .btn-filtro.active { background: #2563a6; box-shadow: none; }
+    }
+  }
+
+  .eleicoes-grid {
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  }
+
+  .eleicao-card {
+    border: 1px solid #e0e9f2;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(16, 42, 76, 0.06);
+
+    &:hover {
+      transform: translateY(-3px);
+      border-color: #b7cce2;
+      box-shadow: 0 14px 28px rgba(16, 42, 76, 0.1);
+    }
+
+    .card-body { padding: 1.25rem; }
+    .card-title { color: #172235; font-size: 1.1rem; letter-spacing: -0.02em; }
+    .card-info { color: #65748b; font-size: 0.84rem; }
+    .card-footer { padding: 0.8rem 1.25rem; background: #f8fafc; }
+    .btn-gerenciar { background: #2563a6; border-radius: 8px; box-shadow: none; padding: 0.5rem 0.9rem; font-size: 0.8rem; }
+  }
+
+  .empty-state {
+    padding: 3rem 1.5rem;
+    border: 1px solid #e0e9f2;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 8px 22px rgba(16, 42, 76, 0.05);
+
+    .empty-icon-circle { background: #eaf2ff; color: #2563a6; }
+    h3 { color: #102a4c; font-size: 1.25rem; }
+  }
+
+  .eleicao-paginator {
+    margin-top: 1rem;
+    border: 1px solid #e0e9f2;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 700px) {
+  :host .list-container .list-header { align-items: flex-start; }
+  :host .actions-header-group { width: 100%; }
+  :host .actions-header-group .btn-criar-nova { flex: 1 1 100%; justify-content: center; }
+  :host .eleicoes-grid { grid-template-columns: 1fr; }
+  :host .eleicao-card .card-footer { flex-wrap: wrap; }
+}

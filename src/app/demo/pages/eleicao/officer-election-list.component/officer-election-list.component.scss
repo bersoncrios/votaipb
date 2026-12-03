@@ -268,3 +268,43 @@
     padding: 0.5rem 1rem;
   }
 }
+
+/* Shared Vota IPB list language */
+:host {
+  .list-container { max-width: 1280px; padding: 1rem 0 2rem; }
+  .list-header h1 { color: #102a4c; font-size: clamp(1.55rem, 2.4vw, 2rem); letter-spacing: -0.04em; }
+  .btn-criar-nova { min-height: 42px; padding: 0.65rem 1rem; border-radius: 10px; background: #2563a6; box-shadow: 0 6px 14px rgba(37, 99, 166, 0.18); font-size: 0.8rem; }
+  .eleicoes-grid { gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  .eleicao-card { border: 1px solid #e0e9f2; border-radius: 16px; background: #fff; box-shadow: 0 8px 22px rgba(16, 42, 76, 0.06); }
+  .eleicao-card:hover { transform: translateY(-3px); border-color: #b7cce2; box-shadow: 0 14px 28px rgba(16, 42, 76, 0.1); }
+  .eleicao-card .card-body { padding: 1.25rem; }
+  .eleicao-card .card-title { color: #172235; font-size: 1.1rem; letter-spacing: -0.02em; }
+  .eleicao-card .card-info { color: #65748b; font-size: 0.84rem; }
+  .eleicao-card .card-footer { padding: 0.8rem 1.25rem; background: #f8fafc; }
+  .eleicao-card .btn-gerenciar { background: #2563a6; border-radius: 8px; box-shadow: none; padding: 0.5rem 0.9rem; font-size: 0.8rem; }
+  .empty-state { padding: 3rem 1.5rem; border: 1px solid #e0e9f2; border-radius: 16px; background: #fff; box-shadow: 0 8px 22px rgba(16, 42, 76, 0.05); }
+  .empty-state .empty-icon-circle { background: #eaf2ff; color: #2563a6; }
+  .empty-state h3 { color: #102a4c; font-size: 1.25rem; }
+  .eleicao-paginator { margin-top: 1rem; border: 1px solid #e0e9f2; border-radius: 12px; background: #fff; box-shadow: none; }
+}
+
+@media (max-width: 700px) {
+  :host .list-container .list-header { align-items: flex-start; }
+  :host .list-container .btn-criar-nova {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+  }
+  :host .empty-state .btn-criar-nova {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+  }
+  :host .eleicoes-grid { grid-template-columns: 1fr; }
+  :host .eleicao-card .card-footer { flex-wrap: wrap; }
+}

@@ -202,3 +202,17 @@
     height: 4rem;
     color: #10b981;
 }
+
+/* Voter experience refresh */
+:host { display: block; min-height: 100vh; padding: 1rem 0 2rem; background: #f5f8fc; color: #172235; }
+.votacao-publica-container { max-width: 680px; margin: 0 auto; padding: 1rem; }
+.votacao-hero-card { padding: 1.75rem; border: 1px solid rgba(157, 206, 255, 0.18); border-radius: 18px; background: linear-gradient(135deg, #0b1f3a, #245b82); box-shadow: 0 18px 40px rgba(16, 42, 76, 0.14); }
+.votacao-glass-card { border: 1px solid #e0e9f2; border-radius: 16px; background: #fff; box-shadow: 0 10px 26px rgba(16, 42, 76, 0.07); backdrop-filter: none; }
+.votacao-glass-card h2 { color: #102a4c; }
+.votacao-glass-card p { color: #65748b; }
+.candidatos-grid-votacao .candidato-card-select { border-color: #d5e0eb; border-radius: 12px; }
+.candidatos-grid-votacao .candidato-card-select.selected { border-color: #2563a6; background: #edf5fc; box-shadow: 0 0 0 3px rgba(37, 99, 166, 0.12); }
+.candidatos-grid-votacao .candidato-avatar { background: #2563a6; }
+.btn-continuar-votacao { border-radius: 9px !important; background: #2563a6 !important; box-shadow: 0 6px 14px rgba(37, 99, 166, 0.2) !important; }
+.resumo-voto-box { border-color: #d5e0eb; border-radius: 12px; background: #f8fafc; }
+@media (max-width: 560px) { :host { padding-top: 0.5rem; } .votacao-publica-container { padding: 0.5rem; } .votacao-hero-card, .votacao-glass-card { border-radius: 14px; padding: 1.25rem; } .actions-group-confirm { flex-direction: column; } .actions-group-confirm button { width: 100% !important; } }
