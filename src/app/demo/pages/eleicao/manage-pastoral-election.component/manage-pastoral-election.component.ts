@@ -267,19 +267,37 @@ export class ManagePastoralElectionComponent implements OnInit {
     }
 
     async onGerarPdfGeral(eleicao: EleicaoPastoral) {
+        const escolha = await Swal.fire({
+            title: 'Como deseja o relatório?',
+            text: 'Escolha quais candidatos devem aparecer no PDF.',
+            icon: 'question',
+            showDenyButton: true,
+            showCancelButton: true,
+            confirmButtonText: 'PDF completo',
+            denyButtonText: 'Somente com votos',
+            cancelButtonText: 'Cancelar',
+            confirmButtonColor: '#102a4c',
+            denyButtonColor: '#2f8f5b'
+        });
+
+        if (!escolha.isConfirmed && !escolha.isDenied) return;
+        const somenteComVotos = escolha.isDenied;
+
         const doc = new jsPDF();
         const PAGE_WIDTH = doc.internal.pageSize.width;
         const PAGE_HEIGHT = doc.internal.pageSize.height;
         const MARGEM = 14;
         let cursorY = 20;
 
-        // Cores temáticas para eleição pastoral (roxo/violeta)
-        const primaryColor = [91, 33, 182] as [number, number, number];
-        const secondaryColor = [100, 100, 100] as [number, number, number];
+        const primaryColor = [16, 42, 76] as [number, number, number];
+        const accentColor = [47, 143, 91] as [number, number, number];
+        const secondaryColor = [101, 116, 139] as [number, number, number];
 
         // --- CABEÇALHO (Primeira Página) ---
         doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
         doc.rect(0, 0, PAGE_WIDTH, 40, 'F');
+        doc.setFillColor(accentColor[0], accentColor[1], accentColor[2]);
+        doc.rect(0, 38, PAGE_WIDTH, 2, 'F');
 
         doc.setTextColor(255, 255, 255);
         doc.setFont('helvetica', 'bold');
@@ -295,7 +313,7 @@ export class ManagePastoralElectionComponent implements OnInit {
 
         // Caixa de informações da Eleição
         doc.setDrawColor(220, 220, 220);
-        doc.setFillColor(249, 249, 249);
+        doc.setFillColor(248, 250, 252);
         doc.roundedRect(MARGEM, cursorY, PAGE_WIDTH - (MARGEM * 2), 25, 3, 3, 'FD');
 
         doc.setFontSize(14);
@@ -319,13 +337,15 @@ export class ManagePastoralElectionComponent implements OnInit {
 
             // Cabeçalho do Cargo
             cursorY += 10;
+            doc.setFillColor(237, 245, 252);
+            doc.roundedRect(MARGEM, cursorY, PAGE_WIDTH - (MARGEM * 2), 16, 2, 2, 'F');
             doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-            doc.rect(MARGEM, cursorY, 4, 12, 'F');
+            doc.rect(MARGEM, cursorY, 4, 16, 'F');
 
             doc.setFontSize(16);
             doc.setFont('helvetica', 'bold');
-            doc.text(cargo.titulo, MARGEM + 6, cursorY + 10);
-            cursorY += 18;
+            doc.text(cargo.titulo, MARGEM + 9, cursorY + 10.5);
+            cursorY += 22;
 
             doc.setFontSize(11);
             doc.setFont('helvetica', 'normal');
@@ -334,6 +354,7 @@ export class ManagePastoralElectionComponent implements OnInit {
             cursorY += 8;
 
             const resultados = this.getResultadosOrdenados(cargo);
+            const resultadosVisiveis = somenteComVotos ? resultados.filter(item => item.votos > 0) : resultados;
             const totalVotos = cargo.votos?.length || 0;
 
             let tableBody: any[] = [];
@@ -341,7 +362,7 @@ export class ManagePastoralElectionComponent implements OnInit {
 
             if (cargo.status === 'finalizado') {
                 totalValidos = resultados.reduce((acc, curr) => acc + curr.votos, 0);
-                tableBody = resultados.map((item, index) => {
+                tableBody = resultadosVisiveis.map((item, index) => {
                     const pct = totalValidos > 0 ? ((item.votos / totalValidos) * 100).toFixed(1) + '%' : '0%';
                     const eleito = this.isCandidatoEleito(cargo, item, index) ? 'SIM' : 'NÃO';
                     return [
@@ -381,14 +402,16 @@ export class ManagePastoralElectionComponent implements OnInit {
                     head: tableHead,
                     body: tableBody,
                     startY: cursorY,
-                    theme: 'grid',
+                    theme: 'striped',
                     headStyles: {
                         fillColor: primaryColor,
                         textColor: 255,
-                        fontStyle: 'bold'
+                        fontStyle: 'bold',
+                        cellPadding: 4
                     },
-                    bodyStyles: { textColor: 50 },
-                    alternateRowStyles: { fillColor: [245, 243, 255] },
+                    bodyStyles: { textColor: [31, 48, 70], cellPadding: 3.5 },
+                    alternateRowStyles: { fillColor: [248, 250, 252] },
+                    styles: { lineColor: [224, 233, 242], lineWidth: 0.2 },
                     columnStyles: {
                         0: { cellWidth: 20, halign: 'center' },
                         2: { cellWidth: 30, halign: 'center' },
@@ -396,9 +419,9 @@ export class ManagePastoralElectionComponent implements OnInit {
                         4: { cellWidth: 25, halign: 'center' }
                     },
                     willDrawCell: (data) => {
-                        if (data.row.index >= resultados.length) {
+                        if (data.row.index >= resultadosVisiveis.length) {
                             doc.setFont('helvetica', 'bold');
-                            if (data.row.index === resultados.length) {
+                            if (data.row.index === resultadosVisiveis.length) {
                                 doc.setFillColor(255, 255, 255);
                             } else {
                                 doc.setFillColor(240, 235, 255);

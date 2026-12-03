@@ -37,6 +37,12 @@
     <!-- PASSO 2: CÉDULA DE VOTAÇÃO -->
     <div *ngSwitchCase="'votacao'" class="wizard-step step-votacao">
       <ng-container *ngIf="cedulaAberta && membroValidado">
+        <div class="votacao-kicker">
+          <mat-icon>how_to_vote</mat-icon>
+          <span>Votação segura</span>
+          <span class="kicker-divider"></span>
+          <span>{{ cedulaAberta.escrutinio.numero }}º escrutínio</span>
+        </div>
         <h3 class="step-title">{{ cedulaAberta.cargo.titulo }} ({{ cedulaAberta.escrutinio.numero }}º Escrutínio)</h3>
         <p class="step-description">Olá, <strong>{{ membroValidado.nome }}</strong>. Selecione o seu voto:</p>
 

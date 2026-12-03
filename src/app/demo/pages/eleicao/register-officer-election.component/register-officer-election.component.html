@@ -1,6 +1,6 @@
-<div class="row">
-    <div class="col-sm-12">
-        <app-card [cardTitle]="isEditMode ? 'Editar Eleição de Oficiais' : 'Registrar Eleição de Oficiais'">
+<h1 class="eleicao-page-title">{{ isEditMode ? 'Editar Eleição de Oficiais' : 'Cadastrar Nova Eleição de Oficiais' }}</h1>
+
+<div class="eleicao-wizard-container mat-app-background">
 
             <mat-stepper [linear]="true" #stepper>
 
@@ -15,8 +15,11 @@
                                 O título é obrigatório.
                             </mat-error>
                         </mat-form-field>
-                        <div class="d-flex justify-content-end mt-3">
-                            <button mat-raised-button color="primary" matStepperNext>Próximo</button>
+                        <div class="step-nav-footer single-right">
+                            <button mat-flat-button color="primary" matStepperNext class="btn-step-next">
+                                Próximo
+                                <mat-icon>arrow_forward</mat-icon>
+                            </button>
                         </div>
                     </div>
                 </mat-step>
@@ -252,6 +255,4 @@
                 </mat-step>
 
             </mat-stepper>
-        </app-card>
-    </div>
 </div>

@@ -6,4 +6,5 @@ export type SignUp = {
   userId: string;
   role: string;
   photoURL?: string;
+  description?: string;
 }

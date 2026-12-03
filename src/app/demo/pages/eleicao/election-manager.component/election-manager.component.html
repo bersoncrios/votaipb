@@ -137,7 +137,7 @@
       <div class="escrutinios-lista" *ngIf="cargo.status === 'aguardando' || cargo.status === 'em_votacao'">
         <div *ngFor="let escrutinio of cargo.escrutinios" class="escrutinio-card">
           <h4>{{ escrutinio.numero }}º Escrutínio</h4>
-          <p><strong>Status:</strong> {{ escrutinio.status }}</p>
+          <p><strong>Status:</strong> {{ formatStatus(escrutinio.status) }}</p>
 
           <div class="contagem-votacao"
                *ngIf="(escrutinio.status === 'aberto' || escrutinio.status === 'fechado') && eleicao.membrosElegiveis.length > 0">

@@ -1,6 +1,6 @@
-<div class="row">
-    <div class="col-sm-12">
-        <app-card [cardTitle]="isEditMode ? 'Editar Eleição para Pastores' : 'Registrar Eleição para Pastores'">
+<h1 class="eleicao-page-title">{{ isEditMode ? 'Editar Eleição para Pastores' : 'Cadastrar Nova Eleição para Pastores' }}</h1>
+
+<div class="eleicao-wizard-container mat-app-background">
             <form [formGroup]="eleicaoForm">
                 <mat-stepper [linear]="true" #stepper>
 
@@ -202,8 +202,6 @@
 
                 </mat-stepper>
             </form>
-        </app-card>
-    </div>
 </div>
 
 

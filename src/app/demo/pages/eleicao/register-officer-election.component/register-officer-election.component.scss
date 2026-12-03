@@ -440,3 +440,6 @@ mat-tab-group {
   .cargo-header-row > *, .cargos-header-actions > * { width: 100% !important; }
   .add-membro-form button, .btn-add-membro-pill, .btn-add-pastor-pill { width: 100%; }
 }
+
+.step-nav-footer { padding-bottom: 1rem; }
+:host ::ng-deep .mat-horizontal-content-container { padding-bottom: 1rem; }

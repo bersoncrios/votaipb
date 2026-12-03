@@ -734,6 +734,22 @@ export class EleicaoManageComponent implements OnInit {
    * Gera um PDF com o relatório geral de TODOS os cargos.
    */
   async onGerarPdfGeral(eleicao: Eleicao) {
+    const escolha = await Swal.fire({
+      title: 'Como deseja o relatório?',
+      text: 'Escolha quais candidatos devem aparecer no PDF.',
+      icon: 'question',
+      showDenyButton: true,
+      showCancelButton: true,
+      confirmButtonText: 'PDF completo',
+      denyButtonText: 'Somente com votos',
+      cancelButtonText: 'Cancelar',
+      confirmButtonColor: '#102a4c',
+      denyButtonColor: '#2f8f5b'
+    });
+
+    if (!escolha.isConfirmed && !escolha.isDenied) return;
+    const somenteComVotos = escolha.isDenied;
+
     // Garante que todas as apurações dos escrutínios fechados estejam no cache
     for (const cargo of eleicao.cargos) {
       for (const esc of cargo.escrutinios) {
@@ -752,13 +768,16 @@ export class EleicaoManageComponent implements OnInit {
     const MARGEM = 14;
     let cursorY = 20;
 
-    const primaryColor = [0, 74, 152] as [number, number, number];
-    const secondaryColor = [100, 100, 100] as [number, number, number];
-    const successColor = [40, 167, 69] as [number, number, number];
+    const primaryColor = [16, 42, 76] as [number, number, number];
+    const accentColor = [47, 143, 91] as [number, number, number];
+    const secondaryColor = [101, 116, 139] as [number, number, number];
+    const successColor = accentColor;
 
     // --- CABEÇALHO (Primeira Página) ---
     doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
     doc.rect(0, 0, PAGE_WIDTH, 40, 'F');
+    doc.setFillColor(accentColor[0], accentColor[1], accentColor[2]);
+    doc.rect(0, 38, PAGE_WIDTH, 2, 'F');
     
     doc.setTextColor(255, 255, 255);
     doc.setFont('helvetica', 'bold');
@@ -774,7 +793,7 @@ export class EleicaoManageComponent implements OnInit {
     
     // Caixa de informações da Eleição
     doc.setDrawColor(220, 220, 220);
-    doc.setFillColor(249, 249, 249);
+    doc.setFillColor(248, 250, 252);
     doc.roundedRect(MARGEM, cursorY, PAGE_WIDTH - (MARGEM * 2), 25, 3, 3, 'FD');
     
     doc.setFontSize(14);
@@ -798,13 +817,15 @@ export class EleicaoManageComponent implements OnInit {
 
       // Cabeçalho do Cargo
       cursorY += 10;
+      doc.setFillColor(237, 245, 252);
+      doc.roundedRect(MARGEM, cursorY, PAGE_WIDTH - (MARGEM * 2), 16, 2, 2, 'F');
       doc.setFillColor(primaryColor[0], primaryColor[1], primaryColor[2]);
-      doc.rect(MARGEM, cursorY, 4, 12, 'F');
+      doc.rect(MARGEM, cursorY, 4, 16, 'F');
       
       doc.setFontSize(16);
       doc.setFont('helvetica', 'bold');
-      doc.text(cargo.titulo, MARGEM + 6, cursorY + 10);
-      cursorY += 18;
+      doc.text(cargo.titulo, MARGEM + 9, cursorY + 10.5);
+      cursorY += 22;
 
       doc.setFontSize(11);
       doc.setFont('helvetica', 'normal');
@@ -818,7 +839,7 @@ export class EleicaoManageComponent implements OnInit {
         doc.roundedRect(MARGEM, cursorY, 130, 10, 2, 2, 'F');
         doc.setTextColor(255, 255, 255);
         doc.setFont('helvetica', 'bold');
-        doc.text(`★ Vencedor(a): ${cargo.vencedor.nome}`, MARGEM + 4, cursorY + 7);
+        doc.text(`Vencedor: ${cargo.vencedor.nome}`, MARGEM + 4, cursorY + 7);
         doc.setTextColor(0, 0, 0);
         cursorY += 15;
       } else {
@@ -865,7 +886,8 @@ export class EleicaoManageComponent implements OnInit {
         const totalVotos = esc.votos.length;
         const totalValidos = resultados.reduce((acc, curr) => acc + curr.votos, 0);
 
-        const tableBody = resultados.map((item, index) => {
+        const resultadosVisiveis = somenteComVotos ? resultados.filter(item => item.votos > 0) : resultados;
+        const tableBody = resultadosVisiveis.map((item, index) => {
            const pct = totalValidos > 0 ? ((item.votos / totalValidos) * 100).toFixed(1) + '%' : '0%';
            return [
              `${index + 1}º`,
@@ -889,23 +911,25 @@ export class EleicaoManageComponent implements OnInit {
           head: tableHead,
           body: tableBody,
           startY: cursorY,
-          theme: 'grid',
+          theme: 'striped',
           headStyles: { 
             fillColor: primaryColor,
             textColor: 255, 
-            fontStyle: 'bold' 
+            fontStyle: 'bold',
+            cellPadding: 4
           },
-          bodyStyles: { textColor: 50 },
-          alternateRowStyles: { fillColor: [245, 248, 250] },
+          bodyStyles: { textColor: [31, 48, 70], cellPadding: 3.5 },
+          alternateRowStyles: { fillColor: [248, 250, 252] },
+          styles: { lineColor: [224, 233, 242], lineWidth: 0.2 },
           columnStyles: {
             0: { cellWidth: 20, halign: 'center' },
             2: { cellWidth: 30, halign: 'center' },
             3: { cellWidth: 30, halign: 'center' },
           },
           willDrawCell: (data) => {
-            if (data.row.index >= resultados.length) {
+            if (data.row.index >= resultadosVisiveis.length) {
               doc.setFont('helvetica', 'bold');
-              if (data.row.index === resultados.length) {
+              if (data.row.index === resultadosVisiveis.length) {
                  doc.setFillColor(255, 255, 255); // separador
               } else {
                  doc.setFillColor(240, 240, 240); // sumario bg

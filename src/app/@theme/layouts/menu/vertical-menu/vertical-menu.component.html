@@ -49,3 +49,48 @@
     </ul>
   </div>
 </ng-scrollbar>
+
+@if (profileOpen) {
+  <div class="profile-dialog-backdrop" (click)="closeProfile()">
+    <section class="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="profile-dialog-title" (click)="$event.stopPropagation()">
+      <div class="profile-dialog-header">
+        <div>
+          <span class="profile-dialog-eyebrow">Seu perfil</span>
+          <h2 id="profile-dialog-title">Como as pessoas verão você</h2>
+        </div>
+        <button type="button" class="profile-dialog-close" aria-label="Fechar perfil" (click)="closeProfile()">
+          <i class="ti ti-x"></i>
+        </button>
+      </div>
+
+      <div class="profile-dialog-identity">
+        @if (hasPhoto()) {
+          <img [src]="authService.photoURL" alt="Foto do perfil" class="profile-dialog-avatar" />
+        } @else {
+          <div class="profile-dialog-avatar profile-dialog-avatar-initials">{{ getUserInitials() }}</div>
+        }
+        <div>
+          <strong>{{ authService.nome || 'Seu nome' }}</strong>
+          <span>{{ authService.role === 'admin' ? 'Administrador' : 'Membro da igreja' }}</span>
+        </div>
+      </div>
+
+      <form class="profile-dialog-form" (ngSubmit)="saveProfile()">
+        <label>
+          Nome
+          <input type="text" name="profileName" [(ngModel)]="profileName" maxlength="80" autocomplete="name" />
+        </label>
+        <label>
+          Descrição
+          <textarea name="profileDescription" [(ngModel)]="profileDescription" maxlength="180" rows="4" placeholder="Conte um pouco sobre você..."></textarea>
+        </label>
+        <p class="profile-dialog-hint">Sua foto atual é mantida. A troca de foto pode ser adicionada com armazenamento de imagens.</p>
+        @if (profileError) { <p class="profile-dialog-error" role="alert">{{ profileError }}</p> }
+        @if (profileSaved) { <p class="profile-dialog-success" role="status">Perfil atualizado.</p> }
+        <button type="submit" class="profile-dialog-submit" [disabled]="profileSaving">
+          {{ profileSaving ? 'Salvando...' : 'Salvar alterações' }}
+        </button>
+      </form>
+    </section>
+  </div>
+}

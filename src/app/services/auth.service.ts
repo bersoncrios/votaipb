@@ -35,6 +35,7 @@ export class AuthService {
   private router: Router = inject(Router);
   public nome: string | undefined;
   public photoURL: string | undefined;
+  public description: string | undefined;
   public role: string | undefined;
   public roleSubject = new BehaviorSubject<string | undefined>(undefined);
   public role$ = this.roleSubject.asObservable();
@@ -49,6 +50,7 @@ export class AuthService {
       } else {
         this.nome = undefined;
         this.photoURL = undefined;
+        this.description = undefined;
         this.role = undefined;
         this.roleSubject.next(undefined);
       }
@@ -210,12 +212,40 @@ export class AuthService {
     if (!querySnapshot.empty) {
       const userDoc = querySnapshot.docs[0].data() as SignUp;
       this.nome = userDoc.name;
-      this.photoURL = userDoc.photoURL;
+      // Preserve the provider photo when older user documents do not have
+      // photoURL saved yet (especially existing Google accounts).
+      this.photoURL = userDoc.photoURL || this.auth.currentUser?.photoURL || undefined;
+      this.description = userDoc.description || '';
       this.role = userDoc.role;
       this.roleSubject.next(this.role);
       return this.nome;
     }
     return null;
+  }
+
+  async updateProfileData(name: string, description: string): Promise<void> {
+    const uid = this.getCurrentUserUid();
+    if (!uid) {
+      throw new Error('Nenhum usuário autenticado');
+    }
+
+    const q = query(collection(this.firestore, 'users'), where('userId', '==', uid));
+    const querySnapshot = await getDocs(q);
+    if (querySnapshot.empty) {
+      throw new Error('Perfil do usuário não encontrado');
+    }
+
+    const userDocRef = doc(this.firestore, 'users', querySnapshot.docs[0].id);
+    const normalizedName = name.trim();
+    const normalizedDescription = description.trim();
+
+    await updateDoc(userDocRef, {
+      name: normalizedName,
+      description: normalizedDescription
+    });
+
+    this.nome = normalizedName;
+    this.description = normalizedDescription;
   }
 
   async getUserRole(): Promise<string> {

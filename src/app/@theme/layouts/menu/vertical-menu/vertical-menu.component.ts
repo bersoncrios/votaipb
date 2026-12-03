@@ -26,6 +26,12 @@ export class VerticalMenuComponent {
   private locationStrategy = inject(LocationStrategy);
 
   public authService = inject(AuthService);
+  profileOpen = false;
+  profileName = '';
+  profileDescription = '';
+  profileSaving = false;
+  profileError = '';
+  profileSaved = false;
 
   // public props
   menus = input.required<NavigationItem[]>();
@@ -58,6 +64,11 @@ export class VerticalMenuComponent {
 
   accountList = [
     {
+      icon: 'ti ti-user-circle',
+      title: 'Meu perfil',
+      click: () => this.openProfile()
+    },
+    {
       icon: 'ti ti-power',
       title: 'Logout',
       click: () => this.onLogout()
@@ -66,6 +77,41 @@ export class VerticalMenuComponent {
 
   onLogout(): void {
     this.authService.logout();
+  }
+
+  openProfile(): void {
+    this.profileName = this.authService.nome || '';
+    this.profileDescription = this.authService.description || '';
+    this.profileError = '';
+    this.profileSaved = false;
+    this.profileOpen = true;
+  }
+
+  closeProfile(): void {
+    if (!this.profileSaving) {
+      this.profileOpen = false;
+    }
+  }
+
+  async saveProfile(): Promise<void> {
+    if (!this.profileName.trim()) {
+      this.profileError = 'Informe seu nome.';
+      return;
+    }
+
+    this.profileSaving = true;
+    this.profileError = '';
+    this.profileSaved = false;
+
+    try {
+      await this.authService.updateProfileData(this.profileName, this.profileDescription);
+      this.profileSaved = true;
+      setTimeout(() => this.closeProfile(), 500);
+    } catch {
+      this.profileError = 'Não foi possível salvar seu perfil. Tente novamente.';
+    } finally {
+      this.profileSaving = false;
+    }
   }
 
   // ===========================================

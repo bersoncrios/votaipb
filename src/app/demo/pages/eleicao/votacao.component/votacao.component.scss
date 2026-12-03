@@ -296,3 +296,167 @@
 .step-votacao .candidato-btn:hover .nome { color: #2563a6; }
 .step-confirmacao .voto-selecionado-card { border-color: #b7cce2; border-radius: 14px; background: #edf5fc; backdrop-filter: none; box-shadow: none; }
 @media (max-width: 560px) { :host { padding: 1rem 0.5rem; } .votacao-container { border-radius: 14px; } .step-confirmacao .botoes-confirmacao { flex-direction: column; } .step-confirmacao .botoes-confirmacao button { width: 100%; } }
+
+/* Final visual pass: clearer hierarchy for the voting experience. */
+:host {
+  background:
+    radial-gradient(circle at 12% 12%, rgba(37, 99, 166, 0.12), transparent 34%),
+    radial-gradient(circle at 88% 88%, rgba(47, 143, 91, 0.09), transparent 30%),
+    #f5f8fc;
+}
+
+.votacao-container {
+  max-width: 760px;
+  border: 1px solid #d9e5f0;
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(16, 42, 76, 0.13);
+  position: relative;
+}
+
+.votacao-container::before {
+  content: '';
+  display: block;
+  height: 5px;
+  background: linear-gradient(90deg, #102a4c, #2563a6 58%, #2f8f5b);
+}
+
+.loading-container {
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  padding: 2rem;
+  color: #65748b;
+  text-align: center;
+  background: linear-gradient(145deg, #ffffff, #f7fbff);
+}
+
+.loading-container::before {
+  content: 'VOTAÇÃO SEGURA';
+  color: #2563a6;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+
+.loading-container p {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.loading-container mat-progress-spinner {
+  --mdc-circular-progress-active-indicator-color: #2563a6;
+  filter: drop-shadow(0 5px 10px rgba(37, 99, 166, 0.2));
+}
+
+.step-votacao {
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 6vw, 3rem);
+}
+
+.votacao-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 1rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #d5e4f1;
+  border-radius: 999px;
+  color: #2563a6;
+  background: #edf5fc;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+
+  mat-icon { width: 1rem; height: 1rem; font-size: 1rem; }
+  .kicker-divider { width: 1px; height: 1rem; background: #b7cce2; }
+}
+
+.step-votacao .step-title {
+  margin-bottom: 0.6rem;
+  font-size: clamp(1.65rem, 4vw, 2.25rem);
+  letter-spacing: -0.04em;
+}
+
+.step-votacao .step-description { margin-bottom: 1.75rem; }
+
+.step-votacao .candidatos-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.step-votacao .candidato-btn {
+  min-height: 128px;
+  padding: 1.5rem;
+  border: 1px solid #d5e0eb;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff, #f8fbfe);
+  box-shadow: 0 7px 18px rgba(16, 42, 76, 0.05);
+  position: relative;
+}
+
+.step-votacao .candidato-btn::after {
+  content: 'Selecionar';
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.7rem;
+  color: #8aa0b7;
+  font-size: 0.68rem;
+  font-weight: 700;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.step-votacao .candidato-btn:hover::after { opacity: 1; }
+
+.step-votacao .candidato-btn.selected {
+  border-color: #2563a6;
+  background: linear-gradient(145deg, #edf5fc, #e6f2ff);
+  box-shadow: 0 0 0 3px rgba(37, 99, 166, 0.13), 0 12px 24px rgba(37, 99, 166, 0.14);
+}
+
+.step-votacao .candidato-btn.selected::after {
+  content: 'Selecionado';
+  color: #2563a6;
+  opacity: 1;
+}
+
+.step-votacao .candidato-btn .nome {
+  font-size: 1.22rem;
+  color: #102a4c;
+}
+
+.step-votacao .candidato-btn.selected .nome { color: #1d5b97; }
+
+.step-votacao .outros-votos {
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e0e9f2;
+}
+
+.step-votacao .outros-votos .btn {
+  min-width: 165px;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.step-votacao .outros-votos .btn-nulo {
+  border-color: #f0c4c4;
+  background: #fff7f7;
+  color: #b42323;
+}
+
+@media (max-width: 560px) {
+  .votacao-container { border-radius: 16px; }
+  .step-votacao { padding: 1.75rem 1rem 1.5rem; }
+  .votacao-kicker { font-size: 0.68rem; }
+  .step-votacao .candidatos-grid { grid-template-columns: 1fr; }
+  .step-votacao .candidato-btn { min-height: 94px; }
+  .step-votacao .outros-votos { flex-direction: column; }
+  .step-votacao .outros-votos .btn { width: 100%; }
+}

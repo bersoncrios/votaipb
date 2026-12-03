@@ -25,7 +25,12 @@
 .eleicao-wizard-container {
   max-width: 1080px;
   margin: 0 auto;
-  padding: 0 1rem;
+  padding: 28px 20px 20px;
+  border: 1px solid #e0e9f2;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(16, 42, 76, 0.07);
+  box-sizing: border-box;
 
   > h1 {
     margin: 0 0 1.25rem;
@@ -39,6 +44,7 @@
 :host ::ng-deep {
   .mat-horizontal-stepper-header-container {
     padding: 0.55rem;
+    margin-inline: 1.25rem;
     border: 1px solid #e0e9f2;
     border-radius: 14px;
     background: #f8fafc;
@@ -172,7 +178,7 @@
   :host { padding-top: 0.5rem; }
   .eleicao-wizard-container { padding: 0 0.25rem; }
   .eleicao-wizard-container > h1 { font-size: 1.5rem; }
-  :host ::ng-deep .mat-horizontal-stepper-header-container { overflow-x: auto; }
+  :host ::ng-deep .mat-horizontal-stepper-header-container { margin-inline: 0; overflow-x: auto; }
   :host ::ng-deep .mat-horizontal-content-container { padding-inline: 0.5rem; }
   :host ::ng-deep .mat-horizontal-stepper-header { min-width: 150px; padding: 0 0.75rem; }
   :host ::ng-deep .mat-step-label { font-size: 0.72rem; }
@@ -872,7 +878,7 @@ h1 {
 /* Final cascade for the refreshed wizard */
 .eleicao-wizard-container {
   max-width: 1080px;
-  padding: 0 1rem;
+  padding: 28px 1rem 20px;
 }
 
 .eleicao-wizard-container > h1 {
@@ -881,6 +887,14 @@ h1 {
   font-size: clamp(1.55rem, 2.5vw, 2.1rem);
   letter-spacing: -0.045em;
   text-align: left;
+}
+
+/* O título da página fica fora do card e sempre alinhado ao início. */
+h1.eleicao-page-title {
+  display: block;
+  width: min(1080px, calc(100% - 40px));
+  margin: 0 auto 1rem;
+  text-align: left !important;
 }
 
 .eleicao-wizard-container .mat-step-form { padding-top: 0; }
@@ -895,8 +909,12 @@ h1 {
 .eleicao-wizard-container .cargo-config-card { border-color: #e0e9f2; background: #f8fafc; box-shadow: none; backdrop-filter: none; }
 
 @media (max-width: 700px) {
-  .eleicao-wizard-container { padding: 0 0.25rem; }
+  h1.eleicao-page-title { width: calc(100% - 24px); }
+  .eleicao-wizard-container { padding: 20px 12px 16px; border-radius: 14px; }
   .eleicao-wizard-container > h1 { font-size: 1.5rem; }
   .eleicao-wizard-container .step-nav-footer { flex-direction: column-reverse; }
   .eleicao-wizard-container .step-nav-footer button { width: 100%; }
 }
+
+.eleicao-wizard-container .step-nav-footer { padding-bottom: 1rem; }
+:host ::ng-deep .mat-horizontal-content-container { padding-bottom: 1rem; }

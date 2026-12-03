@@ -61,6 +61,25 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.eleicao-page-title {
+  width: min(1080px, calc(100% - 40px));
+  margin: 0 auto 1rem;
+  color: #102a4c;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+  text-align: left;
+}
+
+@media (max-width: 700px) {
+  .eleicao-page-title {
+    width: calc(100% - 24px);
+    margin-bottom: 0.75rem;
+    font-size: 1.55rem;
+  }
+}
+
 /* Glass Card Component */
 .glass-card, .mat-mdc-card:not(.no-glass) {
   background: var(--glass-bg-light) !important;
