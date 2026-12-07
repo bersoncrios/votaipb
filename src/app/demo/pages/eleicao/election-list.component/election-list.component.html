@@ -45,7 +45,7 @@
         </div>
       </div>
       <p class="admin-desc">
-        Como usuário administrador, você tem visibilidade total sobre todas as eleições criadas no sistema e possui permissão exclusiva para excluir qualquer eleição.
+        Você pode excluir eleições de diretoria criadas pela sua própria conta, em qualquer status, após confirmação.
       </p>
     </div>
   }
@@ -107,7 +107,7 @@
       </div>
 
       <div class="card-footer d-flex gap-2 justify-content-end align-items-center">
-        @if (isAdmin()) {
+        @if (!eleicao.isOficial && !eleicao.isPastoral && eleicao.adminUid === currentUid()) {
           <button
             type="button"
             (click)="excluirEleicao(eleicao)"

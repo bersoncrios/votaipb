@@ -10,7 +10,8 @@ import {
   collectionData,
   query,
   runTransaction,
-  deleteDoc
+  deleteDoc,
+  getDoc
 } from '@angular/fire/firestore';
 import { Cargo, CargoStatus } from '../models/Cargo';
 import { Escrutinio } from '../models/Escritineo';
@@ -181,7 +182,30 @@ export class EleicaoAdminService {
   }
 
   async deleteEleicao(id: string): Promise<void> {
+    if (!id) {
+      throw new Error('Identificador da eleição não informado.');
+    }
+
+    // A exclusão pertence ao usuário que criou a eleição. A validação fica no
+    // serviço para impedir que alguém contorne a regra removendo um documento
+    // diretamente pela interface ou por uma chamada reutilizada.
+    const currentUid = this.authService.getCurrentUserUid();
+    if (!currentUid) {
+      throw new Error('Usuário não autenticado.');
+    }
+
     const eleicaoRef = doc(this.db, 'eleicoes', id);
+    const eleicaoSnap = await getDoc(eleicaoRef);
+
+    if (!eleicaoSnap.exists()) {
+      throw new Error('Eleição não encontrada.');
+    }
+
+    const eleicao = eleicaoSnap.data() as Eleicao;
+    if (eleicao.adminUid !== currentUid) {
+      throw new Error('Você só pode excluir eleições criadas pela sua conta.');
+    }
+
     await deleteDoc(eleicaoRef);
   }
 

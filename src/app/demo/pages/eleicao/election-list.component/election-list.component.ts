@@ -190,8 +190,8 @@ export class EleicaoListComponent implements OnInit {
   }
 
   async excluirEleicao(eleicao: UnifiedEleicao) {
-    if (!this.isAdmin()) {
-      Swal.fire('Não permitido', 'Apenas administradores podem excluir eleições.', 'error');
+    if (eleicao.adminUid !== this.currentUid()) {
+      Swal.fire('Não permitido', 'Você só pode excluir eleições criadas pela sua conta.', 'error');
       return;
     }
 
@@ -207,7 +207,7 @@ export class EleicaoListComponent implements OnInit {
             Tipo: <strong>${eleicao.tipoRotulo}</strong> | Status: <strong>${eleicao.status}</strong>
           </p>
           <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 0.75rem; margin-top: 1rem; color: #991b1b; font-size: 0.85rem; line-height: 1.45;">
-            <strong>⚠️ Atenção:</strong> Esta ação é irreversível. Todos os cargos, votos registrados e histórico apurado desta eleição serão permanentemente excluídos do banco de dados.
+            <strong>⚠️ Atenção:</strong> Esta ação é irreversível e removerá permanentemente o cadastro, cargos, votos e resultados desta eleição.
           </div>
         </div>
       `,
